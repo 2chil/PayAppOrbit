@@ -3,6 +3,29 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Google Consent Mode v2 + Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('payapporbit_consent') === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-5GGPF86VB9');
+  window.rltTrack = window.rltTrack || function (name, params) {
+    try { gtag('event', name, params || {}); } catch (e) {}
+  };
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5GGPF86VB9"></script>
 <title>FAQ — PayAppOrbit Pay Application, SOV &amp; Lien Waiver Questions</title>
 <meta name="description" content="Answers about PayAppOrbit: free local pay application, Schedule of Values, retainage, monthly rollover, statutory lien waivers for 12 states, PDF/Excel exports and privacy." />
 <link rel="canonical" href="https://payapporbit.runlocaltools.com/faq.html" />
@@ -24,7 +47,7 @@
   "mainEntity": [
     { "@type": "Question", "name": "What is a pay application?", "acceptedAnswer": { "@type": "Answer", "text": "A pay application is a contractor's formal monthly request for payment. It usually has a summary page (G702-style, Lines 1–9: contract sum, change orders, completed and stored work to date, retainage, previous certificates and current payment due) and a continuation sheet (G703-style, Schedule of Values lines with work completed this period, stored materials, percent complete and balance to finish)." } },
     { "@type": "Question", "name": "Is PayAppOrbit free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Building the pay application, rolling it into the next period, generating lien waivers and downloading the PDF, Excel workbook and CSV are free and unlimited, with no watermark and no PayAppOrbit branding on the documents." } },
-    { "@type": "Question", "name": "Are my figures uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. Everything stays in your browser tab: calculations, preview, PDF generation and Excel export. Project data is saved only in your browser's localStorage. There is no upload endpoint and no analytics or external script on the site." } },
+    { "@type": "Question", "name": "Are my figures uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. Everything stays in your browser tab: calculations, preview, PDF generation and Excel export. Project data is saved only in your browser's localStorage. There is no upload endpoint. With your consent, Google Analytics 4 counts page views and anonymous button clicks only — nothing you type is sent." } },
     { "@type": "Question", "name": "Is this the official AIA G702/G703 form?", "acceptedAnswer": { "@type": "Answer", "text": "No. PayAppOrbit produces G702/G703-style documents with its own layout and naming and is not affiliated with or endorsed by The American Institute of Architects. AIA, G702 and G703 are trademarks of AIA — purchase the official forms from AIA if your contract requires them." } },
     { "@type": "Question", "name": "How is retainage calculated?", "acceptedAnswer": { "@type": "Answer", "text": "Retainage is calculated as two separate percentages: one on completed work (columns D + E) and one on stored materials (column F). Line 5a is the retainage on completed work, 5b on stored material, Line 5 is their sum, and Line 6 (total earned less retainage) is Line 4 minus Line 5." } },
     { "@type": "Question", "name": "How do change orders affect the pay application?", "acceptedAnswer": { "@type": "Answer", "text": "Approved change orders are added to Line 2 (net change by change orders) and automatically appear as their own Schedule of Values lines, so column C always ties to Line 3 (contract sum to date). Pending change orders are shown in the log but excluded until you mark them approved." } },
@@ -74,7 +97,7 @@
       </details>
       <details>
         <summary>Are my figures uploaded to a server?</summary>
-        <p>No. Everything stays in your browser tab: calculations, preview, PDF generation and Excel export. Project data is saved only in your browser's localStorage. There is no upload endpoint and no analytics or external script on the site.</p>
+        <p>No. Everything stays in your browser tab: calculations, preview, PDF generation and Excel export. Project data is saved only in your browser's localStorage. There is no upload endpoint. With your consent, Google Analytics 4 counts page views and anonymous button clicks only — nothing you type is sent.</p>
       </details>
       <details>
         <summary>Is this the official AIA G702/G703 form?</summary>
@@ -147,5 +170,6 @@
 <script>
   (function(){ var t=document.getElementById('navToggle'), n=document.getElementById('siteNav'); if(t&&n) t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.setAttribute('aria-expanded', o?'true':'false'); }); })();
 </script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>

@@ -3,6 +3,29 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Google Consent Mode v2 + Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('payapporbit_consent') === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-5GGPF86VB9');
+  window.rltTrack = window.rltTrack || function (name, params) {
+    try { gtag('event', name, params || {}); } catch (e) {}
+  };
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5GGPF86VB9"></script>
 <title>Pay Application Template — Free G702/G703-Style Generator | PayAppOrbit</title>
 <meta name="description" content="What a construction pay application template needs: Lines 1–9, Schedule of Values columns A–I, retainage, stored materials and change orders. Build one free in your browser — no upload, no watermark." />
 <link rel="canonical" href="https://payapporbit.runlocaltools.com/pay-application-template.html" />
@@ -96,7 +119,7 @@
       "name": "Where is my data stored?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Only in your browser's localStorage. Nothing is uploaded — there is no server endpoint, no analytics and no external script."
+        "text": "Only in your browser's localStorage. Nothing is uploaded — there is no server endpoint. With your consent, Google Analytics 4 counts page views and anonymous button clicks only."
       }
     },
     {
@@ -195,7 +218,7 @@
 
     <h2 id="faq">Frequently asked questions</h2>
     <div class="doc-faq">
-<details open><summary>Is this pay application template free?</summary><p>Yes. PayAppOrbit builds the pay application, rolls it into the next month and exports a Letter PDF, Excel workbook and CSV for free, with no watermark and no account.</p></details><details><summary>What is the difference between G702 and G703?</summary><p>G702 is the summary page (Lines 1–9: contract sum, change orders, retainage, previous certificates, current payment due). G703 is the continuation sheet with one row per Schedule of Values line (columns A–I). PayAppOrbit produces both in a G702/G703-style layout.</p></details><details><summary>How do I carry last month&#x27;s numbers forward?</summary><p>Press “Create next application”. PayAppOrbit adds column E into column D on every line, carries materials stored forward, resets this period to zero, copies Line 6 into the new Line 7 and advances the application number and period dates.</p></details><details><summary>Where is my data stored?</summary><p>Only in your browser's localStorage. Nothing is uploaded — there is no server endpoint, no analytics and no external script.</p></details><details><summary>Can I edit a previous application later?</summary><p>Yes. Every application you roll over is archived in the browser. Use the PDF button to re-export it or Load to bring it back into the editor.</p></details>
+<details open><summary>Is this pay application template free?</summary><p>Yes. PayAppOrbit builds the pay application, rolls it into the next month and exports a Letter PDF, Excel workbook and CSV for free, with no watermark and no account.</p></details><details><summary>What is the difference between G702 and G703?</summary><p>G702 is the summary page (Lines 1–9: contract sum, change orders, retainage, previous certificates, current payment due). G703 is the continuation sheet with one row per Schedule of Values line (columns A–I). PayAppOrbit produces both in a G702/G703-style layout.</p></details><details><summary>How do I carry last month&#x27;s numbers forward?</summary><p>Press “Create next application”. PayAppOrbit adds column E into column D on every line, carries materials stored forward, resets this period to zero, copies Line 6 into the new Line 7 and advances the application number and period dates.</p></details><details><summary>Where is my data stored?</summary><p>Only in your browser's localStorage. Nothing is uploaded — there is no server endpoint. With your consent, Google Analytics 4 counts page views and anonymous button clicks only.</p></details><details><summary>Can I edit a previous application later?</summary><p>Yes. Every application you roll over is archived in the browser. Use the PDF button to re-export it or Load to bring it back into the editor.</p></details>
     </div>
   </div>
 </main>
@@ -229,5 +252,6 @@
 <script>
   (function(){ var t=document.getElementById('navToggle'), n=document.getElementById('siteNav'); if(t&&n) t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.setAttribute('aria-expanded', o?'true':'false'); }); })();
 </script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>

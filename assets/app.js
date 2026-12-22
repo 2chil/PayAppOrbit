@@ -12,6 +12,15 @@
 (function () {
   'use strict';
 
+  /* GA4 event helper — Consent Mode v2 default is set in <head>; gtag drops
+   * storage (cookieless) until the visitor accepts in the consent banner. */
+  function track(name, params) {
+    try {
+      if (typeof window.rltTrack === 'function') window.rltTrack(name, params || {});
+      else if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+    } catch (e) { /* analytics must never break the tool */ }
+  }
+
   var PDFLib = window.PDFLib;
   var fontkit = window.fontkit;
   var PDFDocument = PDFLib.PDFDocument;
@@ -1737,6 +1746,7 @@
     var sc = computeState(snap);
     var bytes = await buildPayAppPdf(snap, sc);
     downloadBlob(bytes, 'PayApplication-App' + h.applicationNo + '.pdf', 'application/pdf');
+    track('pdf_export', { kind: 'pay_app', archived: true, pro: isPro() });
     toast('Archived application #' + h.applicationNo + ' PDF downloaded.');
   }
 
@@ -1747,10 +1757,12 @@
       if (errs.length && !window.confirm('There ' + (errs.length === 1 ? 'is 1 validation error' : 'are ' + errs.length + ' validation errors') + '. Download the pay application PDF anyway?')) return;
       var bytes = await buildPayAppPdf(S, c);
       downloadBlob(bytes, payAppFileName(), 'application/pdf');
+      track('pdf_export', { kind: 'pay_app', pro: isPro() });
       toast('Pay application PDF downloaded.');
     } else {
       var bytes2 = await buildWaiverPdf(S, c);
       downloadBlob(bytes2, waiverFileName(), 'application/pdf');
+      track('pdf_export', { kind: 'lien_waiver', pro: isPro() });
       toast('Lien waiver PDF downloaded.');
     }
   }
@@ -2102,7 +2114,7 @@
   }
   function setProLogoFromFile(file) {
     if (!file) return;
-    if (!isPro()) { toast('Company logo is a Pro feature. Activate a license to use it.', true); if (window.PayAppPro) window.PayAppPro.openModal(); return; }
+    if (!isPro()) { toast('Company logo is a Pro feature. Activate a license to use it.', true); track('pro_gate_click', { feature: 'logo' }); if (window.PayAppPro) window.PayAppPro.openModal(); return; }
     if (!/^image\/(png|jpeg)$/i.test(file.type) || file.size > 1024 * 1024) { toast('Use a PNG or JPG logo under 1 MB.', true); return; }
     var reader = new FileReader();
     reader.onload = function () {
@@ -2148,6 +2160,7 @@
     var list = readLibrary();
     if (!isPro() && list.length >= 1) {
       toast('Free saves 1 project slot. Unlock Pro for unlimited saved projects.', true);
+      track('pro_gate_click', { feature: 'project_library' });
       if (window.PayAppPro) window.PayAppPro.openModal();
       return;
     }
@@ -2187,6 +2200,7 @@
   async function buildWaiverPacketZip() {
     if (!isPro()) {
       toast('Multi-state waiver packets are a Pro feature. Activate a license to build one.', true);
+      track('pro_gate_click', { feature: 'waiver_packet' });
       if (window.PayAppPro) window.PayAppPro.openModal();
       return;
     }
@@ -2326,7 +2340,7 @@
       else if (t.getAttribute('data-lib-del')) deleteLibraryEntry(t.getAttribute('data-lib-del'));
     });
     if ($('proLogoBtn')) $('proLogoBtn').addEventListener('click', function () {
-      if (!isPro()) { toast('Company logo is a Pro feature. Activate a license to use it.', true); if (window.PayAppPro) window.PayAppPro.openModal(); return; }
+      if (!isPro()) { toast('Company logo is a Pro feature. Activate a license to use it.', true); track('pro_gate_click', { feature: 'logo' }); if (window.PayAppPro) window.PayAppPro.openModal(); return; }
       $('proLogoInput').click();
     });
     if ($('proLogoInput')) $('proLogoInput').addEventListener('change', function (e) {

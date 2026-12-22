@@ -152,7 +152,7 @@ def static_checks():
               not re.search(r'<script[^>]+src="https?://', t)
               and not re.search(r'<link[^>]+rel="(?:stylesheet|preload|icon)"[^>]+href="https?://', t)
               and not re.search(r'<link[^>]+href="https?://[^>]+rel="(?:stylesheet|preload|icon)"', t))
-        check(f"{p.name}: no analytics", "googletagmanager" not in t and "google-analytics" not in t)
+        check(f"{p.name}: GA4 + Consent Mode v2 denied + consent.js", "G-5GGPF86VB9" in t and "gtag('consent', 'default'" in t and "analytics_storage: 'denied'" in t and 'src="assets/consent.js"' in t)
         # JSON-LD parse
         for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', t, re.S):
             try:
@@ -182,7 +182,7 @@ def static_checks():
     sm = ET.fromstring((ROOT / "sitemap.xml").read_text(encoding="utf-8"))
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in sm.findall("s:url/s:loc", ns)]
-    check("sitemap: 7 URLs", len(locs) == 7, str(len(locs)))
+    check("sitemap: 9 URLs", len(locs) == 9, str(len(locs)))
     check("sitemap: lastmod 2026-12-23", all(e.text == "2026-12-23" for e in sm.findall("s:url/s:lastmod", ns)))
     for loc in locs:
         rel = loc[len(CANONICAL):] or "index.html"
@@ -654,24 +654,26 @@ async def main():
         check("history load keeps history entry", "Application #1" in compact(await page.text_content("#historyList")))
 
         # ---------- J. network audit / errors (desktop) ----------
+        def _ga(u):
+            return ("googletagmanager.com" in u) or ("google-analytics.com" in u) or ("analytics.google.com" in u)
         bad_req = []
         for method, url in BUCKET["requests"]:
             u = urlparse(url)
             if u.scheme in ("data", "blob", "about"):
                 continue
-            if u.hostname not in ("127.0.0.1", "localhost"):
+            if u.hostname not in ("127.0.0.1", "localhost") and not _ga(url):
                 bad_req.append(url)
                 continue
             if method != "GET":
                 bad_req.append(method + " " + url)
-        check("network: all requests GET to 127.0.0.1", not bad_req, str(bad_req[:5]))
+        check("network: all requests GET to 127.0.0.1 (or GA4)", not bad_req, str(bad_req[:5]))
         non_get_uploads = [r for r in BUCKET["requests"] if r[0] != "GET" and urlparse(r[1]).scheme not in ("data", "blob")]
         check("network: no upload (POST/PUT)", not non_get_uploads, str(non_get_uploads[:3]))
         font_reqs = [url for _, url in BUCKET["requests"] if "NanumGothic" in url]
         check("network: Korean PDF fetched NanumGothic from same origin", len(font_reqs) >= 1 and all("127.0.0.1" in u for u in font_reqs), str(font_reqs[:2]))
         check("desktop: zero page errors", not BUCKET["page_errors"], str(BUCKET["page_errors"][:3]))
         check("desktop: zero console errors", not BUCKET["console_errors"], str(BUCKET["console_errors"][:3]))
-        check("desktop: zero failed requests", not BUCKET["failed"], str(BUCKET["failed"][:3]))
+        check("desktop: zero failed requests (non-GA)", not [f for f in BUCKET["failed"] if not _ga(str(f))], str(BUCKET["failed"][:3]))
         await page.screenshot(path=str(SHOTS / "e2e-desktop-final.png"))
         await ctx.close()
 

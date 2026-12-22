@@ -3,6 +3,29 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Google Consent Mode v2 + Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('payapporbit_consent') === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-5GGPF86VB9');
+  window.rltTrack = window.rltTrack || function (name, params) {
+    try { gtag('event', name, params || {}); } catch (e) {}
+  };
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5GGPF86VB9"></script>
 <title>Lien Waiver Form by State — Conditional vs Unconditional (12 Statutory States) | PayAppOrbit</title>
 <meta name="description" content="Conditional vs unconditional, progress vs final lien waivers explained, with the statutory citations for California, Texas, Florida, Georgia, Arizona, Nevada, Utah, Michigan, Mississippi, Wyoming, Massachusetts and Missouri. Free in-browser generator." />
 <link rel="canonical" href="https://payapporbit.runlocaltools.com/lien-waiver-form.html" />
@@ -226,5 +249,6 @@
 <script>
   (function(){ var t=document.getElementById('navToggle'), n=document.getElementById('siteNav'); if(t&&n) t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.setAttribute('aria-expanded', o?'true':'false'); }); })();
 </script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>

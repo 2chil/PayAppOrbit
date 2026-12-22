@@ -90,13 +90,14 @@ def pdf_pages(path):
 
 async def main():
     for rel in ["", "faq.html", "about.html", "privacy.html", "pay-application-template.html",
-                "schedule-of-values-template.html", "lien-waiver-form.html", "sitemap.xml", "robots.txt",
+                "schedule-of-values-template.html", "lien-waiver-form.html", "retainage-calculator.html",
+                "california-lien-waiver-form.html", "sitemap.xml", "robots.txt", "assets/consent.js",
                 "assets/app.js", "assets/lienwaivers.js", "assets/style.css", "assets/og-image.png",
                 "assets/vendor/pdf-lib.min.js", "assets/vendor/xlsx.full.min.js", "THIRD_PARTY_LICENSES.md"]:
         st, _ = http_status(BASE + rel)
         check(f"HTTP 200: /{rel}", st == 200, str(st))
     st, sm = http_status(BASE + "sitemap.xml")
-    check("live sitemap has 7 URLs", st == 200 and sm.count(b"<loc>") == 7, str(sm.count(b"<loc>")))
+    check("live sitemap has 9 URLs", st == 200 and sm.count(b"<loc>") == 9, str(sm.count(b"<loc>")))
 
     async with async_playwright() as pw:
         browser = await pw.chromium.launch()
@@ -221,19 +222,21 @@ async def main():
         await ctx2.close()
         await browser.close()
 
+    def _ga(u):
+        return ("googletagmanager.com" in u) or ("google-analytics.com" in u) or ("analytics.google.com" in u)
     bad = []
     for method, url in BUCKET["requests"]:
         u = urlparse(url)
         if u.scheme in ("data", "blob", "about"):
             continue
-        if u.hostname != "payapporbit.runlocaltools.com":
+        if u.hostname != "payapporbit.runlocaltools.com" and not _ga(url):
             bad.append(url)
         elif method != "GET":
             bad.append(method + " " + url)
-    check("live network: only GET to payapporbit.runlocaltools.com", not bad, str(bad[:5]))
+    check("live network: only GET to payapporbit.runlocaltools.com (or GA4)", not bad, str(bad[:5]))
     check("live zero page errors", not BUCKET["page_errors"], str(BUCKET["page_errors"][:3]))
     check("live zero console errors", not BUCKET["console_errors"], str(BUCKET["console_errors"][:3]))
-    check("live zero failed requests", not BUCKET["failed"], str(BUCKET["failed"][:3]))
+    check("live zero failed requests (non-GA)", not [f for f in BUCKET["failed"] if not _ga(str(f))], str(BUCKET["failed"][:3]))
 
     passed = sum(1 for r in results if r[1])
     print(f"\nLIVE SUMMARY: {passed}/{len(results)} checks passed")

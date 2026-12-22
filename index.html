@@ -3,6 +3,29 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Google Consent Mode v2 + Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('payapporbit_consent') === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-5GGPF86VB9');
+  window.rltTrack = window.rltTrack || function (name, params) {
+    try { gtag('event', name, params || {}); } catch (e) {}
+  };
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5GGPF86VB9"></script>
 <title>PayAppOrbit — Free Pay Application, Schedule of Values &amp; Lien Waiver Generator (Local, No Upload)</title>
 <meta name="description" content="Create a construction pay application with Schedule of Values, retainage, change orders and rollover to the next month, plus statutory lien waiver forms for 12 states. 100% in your browser — vector PDF, Excel and CSV, no upload, no watermark." />
 <link rel="canonical" href="https://payapporbit.runlocaltools.com/" />
@@ -71,7 +94,7 @@
         {
           "@type": "Question",
           "name": "Are my project figures uploaded anywhere?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Every contract amount, line item, change order and waiver field stays in your browser tab. The PDF is generated on your device with pdf-lib and project data is saved only in your browser storage. There is no upload endpoint and no external script." }
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Every contract amount, line item, change order and waiver field stays in your browser tab. The PDF is generated on your device with pdf-lib and project data is saved only in your browser storage. There is no upload endpoint; with your consent, Google Analytics 4 counts anonymous page views and button clicks only." }
         },
         {
           "@type": "Question",
@@ -533,6 +556,8 @@
         <a class="guide-card" href="pay-application-template.html"><strong>Pay application template</strong><span>A free G702/G703-style pay application with Schedule of Values and retainage.</span></a>
         <a class="guide-card" href="schedule-of-values-template.html"><strong>Schedule of Values template</strong><span>How to build an SOV that ties to the contract sum and survives every month.</span></a>
         <a class="guide-card" href="lien-waiver-form.html"><strong>Lien waiver form by state</strong><span>Conditional vs unconditional, progress vs final, and the 12 statutory states.</span></a>
+        <a class="guide-card" href="retainage-calculator.html"><strong>Retainage calculator</strong><span>The formula for completed work and stored materials, a worked example and reducing retainage.</span></a>
+        <a class="guide-card" href="california-lien-waiver-form.html"><strong>California lien waiver form</strong><span>The four statutory waivers under Civil Code §§ 8132–8138 and when to use each.</span></a>
       </div>
     </div>
   </section>
@@ -548,7 +573,7 @@
         </details>
         <details>
           <summary>Are my project figures uploaded anywhere?</summary>
-          <p>No. Every contract amount, line item, change order and waiver field stays in your browser tab. The PDF is generated on your device with pdf-lib and project data is saved only in your browser storage. There is no upload endpoint and no external script.</p>
+          <p>No. Every contract amount, line item, change order and waiver field stays in your browser tab. The PDF is generated on your device with pdf-lib and project data is saved only in your browser storage. There is no upload endpoint; with your consent, Google Analytics 4 counts anonymous page views and button clicks only.</p>
         </details>
         <details>
           <summary>Is this the official AIA G702 or G703 form?</summary>
@@ -636,5 +661,6 @@
 <script src="assets/lienwaivers.js"></script>
 <script src="assets/pro.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>

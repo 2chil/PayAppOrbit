@@ -3,15 +3,38 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Google Consent Mode v2 + Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('payapporbit_consent') === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-5GGPF86VB9');
+  window.rltTrack = window.rltTrack || function (name, params) {
+    try { gtag('event', name, params || {}); } catch (e) {}
+  };
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5GGPF86VB9"></script>
 <title>Privacy Policy — PayAppOrbit</title>
-<meta name="description" content="PayAppOrbit privacy policy: every contract figure, line item and lien waiver stays in your browser. No upload, no cookies, no analytics, no external requests." />
+<meta name="description" content="PayAppOrbit privacy policy: every contract figure, line item and lien waiver stays in your browser. No upload; optional Google Analytics 4 only after you accept cookies." />
 <link rel="canonical" href="https://payapporbit.runlocaltools.com/privacy.html" />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#070b16" />
 <meta property="og:site_name" content="PayAppOrbit" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Privacy Policy — PayAppOrbit" />
-<meta property="og:description" content="No upload, no cookies, no analytics. Project data lives only in your browser's localStorage." />
+<meta property="og:description" content="No upload. Project data lives only in your browser; optional Google Analytics 4 runs only after you accept cookies." />
 <meta property="og:url" content="https://payapporbit.runlocaltools.com/privacy.html" />
 <meta property="og:image" content="https://payapporbit.runlocaltools.com/assets/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -44,20 +67,25 @@
     <p class="doc-lead">Effective December 23, 2026. PayAppOrbit is a static website that runs entirely in your browser. We do not operate a server that receives your data.</p>
 
     <h2>What we collect</h2>
-    <p><strong>Nothing.</strong> PayAppOrbit has no account, no sign-up, no contact form, no analytics, no advertising and no cookies. We do not receive your project name, owner, contract amounts, line items, change orders, retainage, lien waiver names or any other field you type into the tool.</p>
+    <p><strong>Nothing you type.</strong> PayAppOrbit has no account, no sign-up, no contact form, no advertising and no advertising cookies. We do not receive your project name, owner, contract amounts, line items, change orders, retainage, lien waiver names or any other field you type into the tool. With your consent we use <strong>Google Analytics 4</strong> to count page visits and anonymous button clicks — see <a href="#cookies">Cookies, analytics and Consent Mode v2</a> below. Until you press <strong>Accept</strong>, analytics storage is denied and no analytics cookies are set.</p>
 
     <h2 id="local">Where your data is stored</h2>
     <p>Your work is saved automatically in your own browser's <code>localStorage</code> under the key <code>payapporbit_project_v1</code> so you can close the tab and come back. If you use the Pro project library, saved projects are kept under <code>payapporbit_projects_v1</code>, a Pro company logo under <code>payapporbit_brand_v1</code>, and an activated Pro license under <code>payapporbit_pro_license</code> (license key, the email on the Gumroad purchase and activation times). That data stays on your device and is never transmitted. You can erase it at any time with your browser's “clear site data” option, by using “Clear” inside the tool, or by loading a different JSON backup.</p>
     <p>Files you download — the PDF packet, the Excel workbook, the Schedule of Values CSV and the JSON backup — are generated on your device and saved wherever your browser puts downloads. Nothing is uploaded to create them.</p>
 
     <h2>Network requests</h2>
-    <p>All code, styles, libraries and fonts are served from this website (GitHub Pages) itself. The page loads no external scripts or resources. The only additional same-origin requests are font files (<code>assets/vendor/fonts/NanumGothic-Regular.ttf</code> or <code>MPLUS1p-Regular.ttf</code>), fetched only when your text contains characters that the built-in PDF font cannot encode. If you activate a Pro license (or when an activated license is re-checked once every 7 days), your browser sends the license key and PayAppOrbit's product ID to Gumroad's license API at <code>https://api.gumroad.com/v2/licenses/verify</code>; nothing about your project is sent. You can verify requests in your browser's Developer Tools → Network tab.</p>
+    <p>All code, styles, libraries and fonts are served from this website (GitHub Pages) itself, except the Google Analytics 4 tag described below. The additional same-origin requests are font files (<code>assets/vendor/fonts/NanumGothic-Regular.ttf</code> or <code>MPLUS1p-Regular.ttf</code>), fetched only when your text contains characters that the built-in PDF font cannot encode. When you accept analytics cookies, your browser loads <code>googletagmanager.com/gtag/js</code> and may send measurement requests to <code>*.google-analytics.com</code>. If you activate a Pro license (or when an activated license is re-checked once every 7 days), your browser sends the license key and PayAppOrbit's product ID to Gumroad's license API at <code>https://api.gumroad.com/v2/licenses/verify</code>; nothing about your project is sent. You can verify requests in your browser's Developer Tools → Network tab.</p>
 
     <h2>Third parties</h2>
-    <p>This site is hosted on GitHub Pages. GitHub may keep standard server logs (such as IP address and user agent) for operating the service under its own privacy statement; we do not have access to those logs. Pro licenses are sold and license keys are issued by Gumroad, which processes the purchase under its own privacy policy; the site only calls Gumroad's license verification API when you activate or re-check a key. There are no other third parties: no analytics and no advertisers.</p>
+    <p>This site is hosted on GitHub Pages. GitHub may keep standard server logs (such as IP address and user agent) for operating the service under its own privacy statement; we do not have access to those logs. Pro licenses are sold and license keys are issued by Gumroad, which processes the purchase under its own privacy policy; the site only calls Gumroad's license verification API when you activate or re-check a key. If you accept the consent banner, Google Analytics 4 (Google LLC) processes anonymous usage measurements as described below. There are no advertisers and no other third parties.</p>
+
+    <h2 id="cookies">Cookies, analytics and Consent Mode v2</h2>
+    <p>PayAppOrbit uses <strong>Google Analytics 4</strong> (measurement ID <code>G-5GGPF86VB9</code>) to understand how many people visit the pages and which buttons are used. Google Consent Mode v2 is set to <strong>denied</strong> by default (<code>analytics_storage: denied</code>, plus ad storage, ad user data and ad personalization set to denied). The Google tag loads in cookieless consent-denied mode: until you press <strong>Accept</strong> in the cookie banner, no analytics cookies are stored and no persistent identifiers are used for you.</p>
+    <p>If you accept, Google Analytics sets first-party cookies (<code>_ga</code>, <code>_ga_*</code>) and records page views and a small set of anonymous events — <code>pdf_export</code>, <code>pro_gate_click</code>, <code>pro_buy_click</code> and <code>pro_activate</code> — with non-sensitive parameters such as the tool name, the document kind, the Pro feature name and the activation result. Your project names, owner, contract amounts, Schedule of Values lines, change orders, retainage figures, lien waiver names, license key and email are never sent to Google, and the analytics tag cannot read the tool's form data.</p>
+    <p>Your choice is stored in your browser's <code>localStorage</code> under <code>payapporbit_consent</code> (<code>granted</code> or <code>denied</code>). You can change or withdraw it at any time with the <strong>Cookie settings</strong> link in the footer. Google's handling of data is described in the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
 
     <h2>Your rights</h2>
-    <p>Because we hold no personal data about you, there is nothing for us to export, correct or delete. Your data is under your control in your browser and in the files you choose to download.</p>
+    <p>Because we hold no personal data about you (only aggregated analytics that you can refuse or withdraw), there is nothing for us to export, correct or delete. Your data is under your control in your browser and in the files you choose to download, and you can clear the analytics cookies at any time with the <strong>Cookie settings</strong> link in the footer or your browser's site-data controls.</p>
 
     <h2>Children</h2>
     <p>PayAppOrbit is a business tool intended for contractors and bookkeepers. It is not directed to children.</p>
@@ -102,5 +130,6 @@
 <script>
   (function(){ var t=document.getElementById('navToggle'), n=document.getElementById('siteNav'); if(t&&n) t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.setAttribute('aria-expanded', o?'true':'false'); }); })();
 </script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>
