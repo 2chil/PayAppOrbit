@@ -125,7 +125,7 @@ def static_checks():
     files = ["index.html", "about.html", "faq.html", "privacy.html", "404.html",
              "pay-application-template.html", "schedule-of-values-template.html", "lien-waiver-form.html",
              "sitemap.xml", "robots.txt", ".nojekyll", "THIRD_PARTY_LICENSES.md",
-             "assets/app.js", "assets/lienwaivers.js", "assets/style.css", "assets/favicon.svg",
+             "assets/app.js", "assets/pro.js", "assets/lienwaivers.js", "assets/style.css", "assets/favicon.svg",
              "assets/og-image.png", "assets/vendor/pdf-lib.min.js", "assets/vendor/fontkit.umd.min.js",
              "assets/vendor/xlsx.full.min.js", "assets/vendor/fonts/NanumGothic-Regular.ttf",
              "assets/vendor/fonts/MPLUS1p-Regular.ttf"]
@@ -166,7 +166,7 @@ def static_checks():
     check("index: WebApplication JSON-LD", '"@type": "WebApplication"' in idx)
     check("index: FAQPage JSON-LD", '"@type": "FAQPage"' in idx)
     check("index: G702/G703 non-affiliation text", "not affiliated with or endorsed by The American Institute of Architects" in idx)
-    check("index: Pro section planned", "Planned — not on sale yet" in idx and "$19" in idx)
+    check("index: Pro section live (Gumroad $19 + license modal)", "https://2chil.gumroad.com/l/payapporbit-pro" in idx and "$19" in idx and 'id="proModal"' in idx and 'id="proActivateBtn"' in idx and "Already bought? Activate license" in idx)
     check("index: 3 guide cards", all(s in idx for s in ["pay-application-template.html", "schedule-of-values-template.html", "lien-waiver-form.html"]))
     check("index: terms not AIA brand", "AIA-style" in idx or "G702 / G703-STYLE" in idx or "G702/G703-style" in idx)
 

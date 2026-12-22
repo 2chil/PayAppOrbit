@@ -20,6 +20,8 @@
   var WAIVER_DATA = window.LIEN_WAIVER_DATA;
 
   var STORAGE_KEY = 'payapporbit_project_v1';
+  var PRO_PROJECTS_KEY = 'payapporbit_projects_v1';
+  var PRO_BRAND_KEY = 'payapporbit_brand_v1';
 
   /* ------------------------------------------------------------------ */
   /*  Small utilities                                                    */
@@ -980,6 +982,8 @@
     var WHITE = rgb(1, 1, 1);
     var p = state.project, con = p.contractor || {};
     var x0 = 42, rightX = PAGE_W - 42, W = rightX - x0;
+    var logoUrl = activeLogo();
+    var logoImg = logoUrl ? await embedLogoImage(pdfDoc, logoUrl) : null;
 
     var ctx = { page: null, y: 0 };
     function newFlowPage(title) {
@@ -1002,9 +1006,16 @@
     /* ---------- page 1: summary ---------- */
     var page = newFlowPage(false);
     var hy = PAGE_H - 40;
+    var logoH = 0;
+    if (logoImg) {
+      var lsc = Math.min(120 / (logoImg.width || 200), 30 / (logoImg.height || 60));
+      var liw = (logoImg.width || 200) * lsc, lih = (logoImg.height || 60) * lsc;
+      page.drawImage(logoImg, { x: x0, y: hy + 2 - lih, width: liw, height: lih });
+      logoH = lih + 6;
+    }
     // left header
-    drawText(page, con.name || 'Contractor', x0, hy - 8, { size: 13, font: bold, color: INK });
-    var ly = hy - 20;
+    drawText(page, con.name || 'Contractor', x0, hy - 8 - logoH, { size: 13, font: bold, color: INK });
+    var ly = hy - 20 - logoH;
     var leftLines = [con.address, [con.license, con.phone, con.email].filter(Boolean).join(' · ')].filter(Boolean);
     leftLines.forEach(function (ln) {
       wrapText(font, ln, 8, 270).forEach(function (l) {
@@ -1283,6 +1294,14 @@
 
     var ctx = { page: pdfDoc.addPage([PAGE_W, PAGE_H]), y: PAGE_H - 46 };
     ctx.page.drawRectangle({ x: 0, y: PAGE_H - 6, width: PAGE_W, height: 6, color: BLUE });
+    var wLogoUrl = activeLogo();
+    var wLogoImg = wLogoUrl ? await embedLogoImage(pdfDoc, wLogoUrl) : null;
+    if (wLogoImg) {
+      var wlsc = Math.min(110 / (wLogoImg.width || 200), 26 / (wLogoImg.height || 60));
+      var wliw = (wLogoImg.width || 200) * wlsc, wlih = (wLogoImg.height || 60) * wlsc;
+      ctx.page.drawImage(wLogoImg, { x: M, y: PAGE_H - 46 - wlih + 2, width: wliw, height: wlih });
+      ctx.y -= (wlih + 8);
+    }
 
     function ensure(h) {
       if (ctx.y - h < 48) {
@@ -1909,11 +1928,307 @@
       var st = WAIVER_DATA.states[code];
       return '<option value="' + code + '">' + esc(st.name) + (st.statutory ? ' — statutory forms' : '') + '</option>';
     }).join('');
+    var psel = $('proPacketStates');
+    if (psel) {
+      psel.innerHTML = codes.map(function (code) {
+        var st = WAIVER_DATA.states[code];
+        return '<option value="' + code + '">' + esc(code + ' — ' + st.name) + (st.statutory ? ' (statutory)' : '') + '</option>';
+      }).join('');
+      for (var i = 0; i < psel.options.length; i++) {
+        if (psel.options[i].value === 'CA') psel.options[i].selected = true;
+      }
+    }
   }
 
   /* ------------------------------------------------------------------ */
   /*  Init                                                               */
   /* ------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------ */
+  /*  Pro: local project library, company logo, waiver packet ZIP       */
+  /* ------------------------------------------------------------------ */
+  function isPro() {
+    return !!(window.PayAppPro && window.PayAppPro.isActive());
+  }
+  function readJson(key, fallback) {
+    try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+  }
+  function writeJson(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+  }
+
+  /* ---------- local ZIP writer (Store/Deflate, no dependencies) ---------- */
+  var CRC_TABLE = null;
+  function crcTable() {
+    if (CRC_TABLE) return CRC_TABLE;
+    var table = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      table[n] = c >>> 0;
+    }
+    CRC_TABLE = table;
+    return table;
+  }
+  function crc32(bytes) {
+    var table = crcTable();
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) crc = (crc >>> 8) ^ table[(crc ^ bytes[i]) & 0xFF];
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  function dosDateTime(d) {
+    var time = ((d.getHours() & 31) << 11) | ((d.getMinutes() & 63) << 5) | ((Math.floor(d.getSeconds() / 2)) & 31);
+    var date = (((d.getFullYear() - 1980) & 127) << 9) | (((d.getMonth() + 1) & 15) << 5) | (d.getDate() & 31);
+    return { time: time, date: date };
+  }
+  async function deflateRaw(bytes) {
+    if (typeof CompressionStream === 'undefined' || typeof Response === 'undefined') return null;
+    try {
+      var stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    } catch (e) { return null; }
+  }
+  async function buildZip(entries) {
+    var encoder = new TextEncoder();
+    var stamp = dosDateTime(new Date());
+    var parts = [], central = [], offset = 0;
+    for (var i = 0; i < entries.length; i++) {
+      var nameBytes = encoder.encode(entries[i].name);
+      var raw = entries[i].data;
+      var crc = crc32(raw);
+      var method = 0, payload = raw;
+      if (raw.length > 512) {
+        var deflated = await deflateRaw(raw);
+        if (deflated && deflated.length < raw.length) { method = 8; payload = deflated; }
+      }
+      var local = new Uint8Array(30 + nameBytes.length);
+      var lv = new DataView(local.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, method, true);
+      lv.setUint16(10, stamp.time, true);
+      lv.setUint16(12, stamp.date, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, payload.length, true);
+      lv.setUint32(22, raw.length, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, 0, true);
+      local.set(nameBytes, 30);
+      parts.push(local, payload);
+
+      var cd = new Uint8Array(46 + nameBytes.length);
+      var cv = new DataView(cd.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, method, true);
+      cv.setUint16(12, stamp.time, true);
+      cv.setUint16(14, stamp.date, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, payload.length, true);
+      cv.setUint32(24, raw.length, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      cd.set(nameBytes, 46);
+      central.push(cd);
+      offset += local.length + payload.length;
+    }
+    var centralSize = 0;
+    for (var j = 0; j < central.length; j++) centralSize += central[j].length;
+    var eocd = new Uint8Array(22);
+    var ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true);
+    ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+    var total = offset + centralSize + eocd.length;
+    var out = new Uint8Array(total);
+    var pos = 0;
+    for (var p = 0; p < parts.length; p++) { out.set(parts[p], pos); pos += parts[p].length; }
+    for (var q = 0; q < central.length; q++) { out.set(central[q], pos); pos += central[q].length; }
+    out.set(eocd, pos);
+    return out;
+  }
+
+  /* ---------- company logo (Pro) ---------- */
+  function proBrand() {
+    var b = readJson(PRO_BRAND_KEY, null);
+    if (b && typeof b.logo === 'string' && /^data:image\/(png|jpe?g);base64,/i.test(b.logo)) return b;
+    return { logo: '' };
+  }
+  function activeLogo() {
+    if (!isPro()) return '';
+    return proBrand().logo || '';
+  }
+  function dataUrlToBytes(dataUrl) {
+    var m = /^data:image\/[a-zA-Z0-9.+-]+;base64,(.+)$/.exec(String(dataUrl || ''));
+    if (!m) return null;
+    try {
+      var bin = atob(m[1]);
+      var out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    } catch (e) { return null; }
+  }
+  async function embedLogoImage(pdfDoc, dataUrl) {
+    var bytes = dataUrlToBytes(dataUrl);
+    if (!bytes) return null;
+    try {
+      return /^data:image\/png/i.test(dataUrl) ? await pdfDoc.embedPng(bytes) : await pdfDoc.embedJpg(bytes);
+    } catch (e) { return null; }
+  }
+  function renderLogoPreview() {
+    var img = $('proLogoPreview');
+    var hint = $('proLogoHint');
+    var b = proBrand();
+    if (img) {
+      if (b.logo) { img.src = b.logo; img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
+    }
+    if (hint) {
+      hint.textContent = !isPro()
+        ? 'Company logo is part of Pro — activate a license to upload a logo for your PDFs.'
+        : (b.logo ? 'Logo saved in this browser. It is drawn on the pay application and lien waiver PDFs.' : 'Upload a PNG or JPG logo (max 1 MB).');
+    }
+  }
+  function setProLogoFromFile(file) {
+    if (!file) return;
+    if (!isPro()) { toast('Company logo is a Pro feature. Activate a license to use it.', true); if (window.PayAppPro) window.PayAppPro.openModal(); return; }
+    if (!/^image\/(png|jpeg)$/i.test(file.type) || file.size > 1024 * 1024) { toast('Use a PNG or JPG logo under 1 MB.', true); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      writeJson(PRO_BRAND_KEY, { logo: String(reader.result || '') });
+      renderLogoPreview();
+      toast('Company logo saved in this browser.');
+    };
+    reader.onerror = function () { toast('Could not read that image.', true); };
+    reader.readAsDataURL(file);
+  }
+  function clearProLogo() {
+    writeJson(PRO_BRAND_KEY, { logo: '' });
+    renderLogoPreview();
+    toast('Company logo removed.');
+  }
+
+  /* ---------- project library (Pro) ---------- */
+  function readLibrary() {
+    var arr = readJson(PRO_PROJECTS_KEY, []);
+    return Array.isArray(arr) ? arr.filter(function (e) { return e && e.id && e.state; }) : [];
+  }
+  function renderLibrary() {
+    var host = $('proProjectList');
+    var list = readLibrary();
+    if (host) {
+      host.innerHTML = list.map(function (e) {
+        return '<div class="pro-item" data-lib-id="' + esc(e.id) + '"><div><strong>' + esc(e.name || 'Untitled project') +
+          '</strong><br><span class="small">App #' + (e.applicationNo || 1) + ' · saved ' + esc(String(e.savedAt || '').slice(0, 16).replace('T', ' ')) +
+          '</span></div><div class="inline-actions"><button type="button" class="btn-secondary btn-sm" data-lib-load="' + esc(e.id) + '">Load</button>' +
+          '<button type="button" class="btn-ghost btn-sm" data-lib-del="' + esc(e.id) + '">Delete</button></div></div>';
+      }).join('');
+    }
+    var empty = $('proProjectEmpty');
+    if (empty) empty.hidden = list.length > 0;
+    var hint = $('proLibraryHint');
+    if (hint) {
+      hint.textContent = isPro()
+        ? 'Pro active — unlimited saved projects (' + list.length + ' saved).'
+        : 'Free saves 1 project slot (' + list.length + ' of 1 used). Pro unlocks unlimited saved projects, company logo and waiver packets.';
+    }
+  }
+  function saveLibraryEntry() {
+    var list = readLibrary();
+    if (!isPro() && list.length >= 1) {
+      toast('Free saves 1 project slot. Unlock Pro for unlimited saved projects.', true);
+      if (window.PayAppPro) window.PayAppPro.openModal();
+      return;
+    }
+    var name = ($('proProjectName') && $('proProjectName').value || '').trim() || S.project.name || 'Untitled project';
+    list.unshift({
+      id: uid(), name: name, applicationNo: S.project.applicationNo || 1,
+      savedAt: new Date().toISOString(), state: JSON.parse(JSON.stringify(S))
+    });
+    if (list.length > 200) list = list.slice(0, 200);
+    writeJson(PRO_PROJECTS_KEY, list);
+    if ($('proProjectName')) $('proProjectName').value = '';
+    renderLibrary();
+    toast('Project saved to the local library: ' + name);
+  }
+  function loadLibraryEntry(id) {
+    var list = readLibrary(), e = null;
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) { e = list[i]; break; } }
+    if (!e) return;
+    if (!window.confirm('Load the saved project "' + (e.name || 'Untitled') + '"? The current project in the editor will be replaced.')) return;
+    S = normalizeState(e.state);
+    fullRender();
+    toast('Project loaded: ' + (e.name || 'Untitled') + '.');
+  }
+  function deleteLibraryEntry(id) {
+    var list = readLibrary().filter(function (e) { return e.id !== id; });
+    writeJson(PRO_PROJECTS_KEY, list);
+    renderLibrary();
+    toast('Saved project removed from the library.');
+  }
+
+  /* ---------- waiver packet ZIP (Pro) ---------- */
+  function selectedPacketStates() {
+    var sel = $('proPacketStates');
+    if (!sel) return [];
+    return Array.prototype.filter.call(sel.options, function (o) { return o.selected; }).map(function (o) { return o.value; });
+  }
+  async function buildWaiverPacketZip() {
+    if (!isPro()) {
+      toast('Multi-state waiver packets are a Pro feature. Activate a license to build one.', true);
+      if (window.PayAppPro) window.PayAppPro.openModal();
+      return;
+    }
+    var states = selectedPacketStates();
+    if (!states.length) { toast('Select at least one state for the waiver packet.', true); return; }
+    var type = ($('proPacketType') && $('proPacketType').value) || S.waiver.type;
+    var btn = $('proPacketBtn');
+    if (btn) btn.disabled = true;
+    try {
+      var entries = [];
+      for (var i = 0; i < states.length; i++) {
+        var tmp = JSON.parse(JSON.stringify(S));
+        tmp.waiver.state = states[i];
+        tmp.waiver.type = type;
+        var tc = computeState(tmp);
+        var bytes = await buildWaiverPdf(tmp, tc);
+        entries.push({ name: 'LienWaiver-' + states[i] + '-' + type + '.pdf', data: bytes });
+      }
+      var note = 'PayAppOrbit lien waiver packet\nProject: ' + (S.project.name || '') + '\nApplication No: ' + (S.project.applicationNo || 1) +
+        '\nWaiver type: ' + type + '\nStates: ' + states.join(', ') + '\nGenerated: ' + new Date().toISOString() +
+        '\n\nEach waiver PDF was generated locally in the browser. Not legal advice — confirm the cited statute and wording before signing.\n';
+      entries.push({ name: 'waiver-packet.txt', data: new TextEncoder().encode(note) });
+      var zipBytes = await buildZip(entries);
+      downloadBlob(zipBytes, 'payapporbit-waivers.zip', 'application/zip');
+      toast('Waiver packet ZIP downloaded — ' + states.length + ' ' + (states.length === 1 ? 'state' : 'states') + '.');
+    } catch (e) {
+      console.error(e);
+      toast('Could not build the waiver packet: ' + e.message, true);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  function applyProFeatures() {
+    renderLibrary();
+    renderLogoPreview();
+    var hint = $('proPacketHint');
+    if (hint) hint.textContent = isPro()
+      ? 'Pro active — select one or more states and build the ZIP packet.'
+      : 'Select one or more states. Multi-state ZIP packets are part of Pro — the free tool keeps unlimited single waivers.';
+  }
+
   function bindEvents() {
     // nav
     var nt = $('navToggle');
@@ -2001,6 +2316,26 @@
       reader.readAsText(file);
       e.target.value = '';
     });
+
+    // Pro: project library, company logo, waiver packet
+    if ($('proSaveProjectBtn')) $('proSaveProjectBtn').addEventListener('click', saveLibraryEntry);
+    if ($('proProjectList')) $('proProjectList').addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-lib-load],[data-lib-del]') : null;
+      if (!t) return;
+      if (t.getAttribute('data-lib-load')) loadLibraryEntry(t.getAttribute('data-lib-load'));
+      else if (t.getAttribute('data-lib-del')) deleteLibraryEntry(t.getAttribute('data-lib-del'));
+    });
+    if ($('proLogoBtn')) $('proLogoBtn').addEventListener('click', function () {
+      if (!isPro()) { toast('Company logo is a Pro feature. Activate a license to use it.', true); if (window.PayAppPro) window.PayAppPro.openModal(); return; }
+      $('proLogoInput').click();
+    });
+    if ($('proLogoInput')) $('proLogoInput').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0];
+      setProLogoFromFile(f);
+      e.target.value = '';
+    });
+    if ($('proLogoClearBtn')) $('proLogoClearBtn').addEventListener('click', clearProLogo);
+    if ($('proPacketBtn')) $('proPacketBtn').addEventListener('click', buildWaiverPacketZip);
   }
 
   function init() {
@@ -2014,8 +2349,11 @@
       resetWaiverFromProject();
     }
     bindEvents();
+    window.__toast = toast;
+    if (window.PayAppPro) window.PayAppPro.onChange(applyProFeatures);
     setMode('pay');
     fullRender();
+    applyProFeatures();
   }
 
   window.PayAppOrbit = {
@@ -2023,7 +2361,8 @@
     validateState: validateState,
     getState: function () { return S; },
     buildPayAppPdf: buildPayAppPdf,
-    buildWaiverPdf: buildWaiverPdf
+    buildWaiverPdf: buildWaiverPdf,
+    isPro: isPro
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

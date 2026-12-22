@@ -42,7 +42,8 @@
       "operatingSystem": "Any (web browser)",
       "browserRequirements": "Modern browser with JavaScript (Chrome, Edge, Firefox, Safari)",
       "offers": [
-        { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free" }
+        { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free" },
+        { "@type": "Offer", "name": "PayAppOrbit Pro — Lifetime License", "price": "19", "priceCurrency": "USD", "url": "https://2chil.gumroad.com/l/payapporbit-pro" }
       ],
       "featureList": [
         "G702/G703-style Application for Payment summary (Lines 1–9) and continuation sheet (Columns A–I)",
@@ -54,6 +55,7 @@
         "Statutory lien waiver generator: conditional/unconditional progress and final waivers for 12 statutory states (AZ, CA, FL, GA, MA, MI, MO, MS, NV, TX, UT, WY) with statutory citations, plus consensus forms for all other states",
         "Letter-size vector PDF, Excel workbook with live formulas (SheetJS) and CSV export — no watermark",
         "Local project storage in the browser and JSON backup/restore",
+        "Pro ($19 one-time): unlimited saved projects in a local project library, multi-state lien waiver ZIP packet and custom company logo on PDFs",
         "100% browser-local processing: no upload, no account, no server storage"
       ]
     },
@@ -88,8 +90,8 @@
         },
         {
           "@type": "Question",
-          "name": "What will PayAppOrbit Pro include?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Pro is planned as a one-time $19 lifetime upgrade with unlimited saved projects, a multi-state lien waiver ZIP bundle, a custom company logo, Schedule of Values import from Excel/CSV and priority support. It is not on sale yet — everything live today is free." }
+          "name": "What is PayAppOrbit Pro and how much does it cost?",
+          "acceptedAnswer": { "@type": "Answer", "text": "PayAppOrbit Pro is an optional one-time $19 lifetime license. It adds unlimited saved projects in a local project library, a multi-state lien waiver ZIP packet, a custom company logo on the pay application and lien waiver PDFs, and priority email support. The free tool stays free and unlimited. After buying on Gumroad at 2chil.gumroad.com/l/payapporbit-pro you receive a license key by email and on your receipt; open the Pro section and paste it to unlock Pro in that browser." }
         }
       ]
     }
@@ -263,6 +265,53 @@
                   </div>
                 </div>
                 <p class="small" style="margin:4px 0 4px;">Downloads the whole project (lines, change orders, history, waiver settings) as a JSON file, or restores one you saved earlier. Your work is also saved automatically in this browser only.</p>
+              </section>
+
+              <section class="panel-block" id="proLibraryBlock">
+                <div class="block-head">
+                  <h2>Project library <span class="pro-tag">Pro</span></h2>
+                  <button type="button" class="btn-secondary btn-sm" id="proSaveProjectBtn">Save current project</button>
+                </div>
+                <div class="pro-row">
+                  <label class="full"><span>Saved project name</span><input id="proProjectName" type="text" autocomplete="off" placeholder="e.g. Maple Ridge Elementary — App #4" /></label>
+                </div>
+                <p class="small" id="proLibraryHint">Free saves 1 project slot. Pro unlocks unlimited saved projects.</p>
+                <div id="proProjectList"></div>
+                <p class="small" id="proProjectEmpty" hidden>No saved projects yet.</p>
+              </section>
+
+              <section class="panel-block" id="proBrandBlock">
+                <div class="block-head">
+                  <h2>Company logo <span class="pro-tag">Pro</span></h2>
+                  <div class="inline-actions">
+                    <input type="file" id="proLogoInput" accept="image/png,image/jpeg" hidden />
+                    <button type="button" class="btn-secondary btn-sm" id="proLogoBtn">Upload logo</button>
+                    <button type="button" class="btn-ghost btn-sm" id="proLogoClearBtn">Remove</button>
+                  </div>
+                </div>
+                <p class="small" id="proLogoHint">Upload a PNG or JPG logo (max 1 MB).</p>
+                <img id="proLogoPreview" class="pro-logo-preview" alt="Company logo preview" hidden />
+              </section>
+
+              <section class="panel-block" id="proPacketBlock">
+                <div class="block-head">
+                  <h2>Waiver packet ZIP <span class="pro-tag">Pro</span></h2>
+                  <button type="button" class="btn-primary btn-sm" id="proPacketBtn">Build waiver packet ZIP</button>
+                </div>
+                <p class="small" id="proPacketHint">Select one or more states. Multi-state ZIP packets are part of Pro — the free tool keeps unlimited single waivers.</p>
+                <div class="grid-2">
+                  <label><span>Waiver type for the packet</span>
+                    <select id="proPacketType">
+                      <option value="conditional-progress">Conditional — Progress</option>
+                      <option value="unconditional-progress">Unconditional — Progress</option>
+                      <option value="conditional-final">Conditional — Final</option>
+                      <option value="unconditional-final">Unconditional — Final</option>
+                    </select>
+                  </label>
+                  <label><span>States (Ctrl / Cmd-click for several)</span>
+                    <select id="proPacketStates" multiple size="6" aria-label="States for the waiver packet"></select>
+                  </label>
+                </div>
               </section>
             </div>
 
@@ -449,24 +498,27 @@
 
   <section class="section" id="pro">
     <div class="container">
-      <div class="pro-box">
+      <div class="pro-box" id="proBox">
         <div>
-          <p class="section-kicker">Pro — planned</p>
-          <span class="pro-pill">$19 one-time · Lifetime — planned</span>
+          <p class="section-kicker">Pro — $19 one-time · Lifetime license</p>
+          <span class="pro-pill">Lifetime license</span>
           <h2>PayAppOrbit Pro</h2>
-          <p class="muted" style="margin:0;">A one-time $19 upgrade planned for contractors who bill every month. Everything live today stays free and unlimited.</p>
+          <p class="muted" style="margin:0;">For contractors who bill every month. Everything live today stays free and unlimited — Pro adds the time-savers:</p>
           <ul class="pro-list">
-            <li>Unlimited saved projects (free: one project at a time)</li>
-            <li>Multi-state lien waiver ZIP bundle for a single closing package</li>
-            <li>Custom company logo on the PDF packet</li>
-            <li>Import a Schedule of Values from Excel or CSV</li>
+            <li><strong>Unlimited saved projects</strong> — keep every job in a local project library and switch between them in one click (free: 1 saved slot)</li>
+            <li><strong>Multi-state lien waiver ZIP packet</strong> — pick several states and one waiver type, get every PDF in one ZIP</li>
+            <li><strong>Custom company logo</strong> on the pay application and lien waiver PDFs</li>
             <li>Priority email support</li>
           </ul>
         </div>
         <div class="pro-side">
-          <div class="pro-price">$19 <small>one-time · lifetime license (planned)</small></div>
-          <span class="soon-badge">Planned — not on sale yet</span>
-          <p class="small" style="margin:0;">No checkout exists yet. The free tool above has no limits on lines, applications or downloads.</p>
+          <div class="pro-price">$19 <small>one-time · lifetime license</small></div>
+          <div class="inline-actions" style="flex-wrap:wrap;">
+            <a class="btn-primary" id="proBuyBtn" href="https://2chil.gumroad.com/l/payapporbit-pro" target="_blank" rel="noopener">Buy PayAppOrbit Pro — $19</a>
+            <button type="button" class="btn-secondary" id="proActivateBtn">Already bought? Activate license</button>
+          </div>
+          <div class="pro-state" id="proState"><span class="pro-state-dot" aria-hidden="true"></span><span id="proStateText">Pro is not active on this browser yet.</span></div>
+          <p class="small" style="margin:0;">Checkout is handled by Gumroad. License keys are verified with Gumroad's license API — your project data is never sent anywhere. The free tool stays free forever.</p>
         </div>
       </div>
     </div>
@@ -542,12 +594,47 @@
   </div>
 </footer>
 
+<!-- ===== PRO ACTIVATION MODAL ===== -->
+<div class="modal-backdrop" id="proModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <button type="button" class="modal-close" id="btnProClose" aria-label="Close">×</button>
+    <span class="pro-pill">Pro</span>
+    <h2 id="proModalTitle">Unlock PayAppOrbit Pro — $19 lifetime</h2>
+    <p class="modal-lead">One-time payment. One license key works on every browser and device you use.</p>
+    <ul class="modal-features">
+      <li>Unlimited saved projects in a local project library</li>
+      <li>Multi-state lien waiver ZIP packet</li>
+      <li>Custom company logo on the pay application and waiver PDFs</li>
+      <li>Priority email support — the free tool stays free forever</li>
+    </ul>
+    <div class="modal-buy-row">
+      <a class="btn-primary" id="proModalBuy" href="https://2chil.gumroad.com/l/payapporbit-pro" target="_blank" rel="noopener">Buy on Gumroad — $19</a>
+      <span class="modal-buy-note">Opens Gumroad checkout in a new tab. Your key appears on the receipt and by email.</span>
+    </div>
+    <div class="modal-divider"><span>Already bought? Activate your license</span></div>
+    <div class="modal-activate" id="modalActivate">
+      <label class="field">
+        <span>License key</span>
+        <input type="text" id="licenseKeyInput" placeholder="Paste your Gumroad license key" autocomplete="off" spellcheck="false" />
+      </label>
+      <button type="button" class="btn-primary" id="btnActivate">Activate license</button>
+    </div>
+    <p class="license-status" id="licenseStatus" role="status" aria-live="polite"></p>
+    <div class="modal-active" id="modalActive" hidden>
+      <p><strong>Pro is active on this browser.</strong></p>
+      <p class="modal-active-key" id="modalActiveKey"></p>
+      <button type="button" class="btn-secondary" id="btnDeactivate">Deactivate this browser</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="assets/vendor/pdf-lib.min.js"></script>
 <script src="assets/vendor/fontkit.umd.min.js"></script>
 <script src="assets/vendor/xlsx.full.min.js"></script>
 <script src="assets/lienwaivers.js"></script>
+<script src="assets/pro.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

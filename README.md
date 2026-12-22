@@ -18,9 +18,11 @@ PayAppOrbit is a free, static web tool that builds US construction pay applicati
 - **Local storage** — projects saved automatically in `localStorage` (`payapporbit_project_v1`).
 - **Long-tail guides** — `pay-application-template.html`, `schedule-of-values-template.html`, `lien-waiver-form.html`.
 
-## PayAppOrbit Pro — $19 one-time (planned, not on sale yet)
+## PayAppOrbit Pro — $19 one-time (live)
 
-Planned features: unlimited saved projects, multi-state lien waiver ZIP bundle, company logo on the PDF, Schedule of Values import from Excel/CSV, priority support. The free tool has no limits on lines, applications or downloads.
+Gumroad: https://2chil.gumroad.com/l/payapporbit-pro · License API product ID `FCEsRJPLKYgPFX0RfkxUrA==` · `assets/pro.js` (`window.PayAppPro`).
+
+Included: unlimited saved projects in a local project library (free: 1 saved slot), multi-state lien waiver ZIP packet (per-state PDFs + notes), custom company logo on the pay application and waiver PDFs. Storage keys: `payapporbit_pro_license`, `payapporbit_projects_v1`, `payapporbit_brand_v1`. The free tool has no limits on lines, applications or downloads.
 
 ## Privacy
 
