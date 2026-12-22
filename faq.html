@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FAQ — PayAppOrbit Pay Application, SOV &amp; Lien Waiver Questions</title>
+<meta name="description" content="Answers about PayAppOrbit: free local pay application, Schedule of Values, retainage, monthly rollover, statutory lien waivers for 12 states, PDF/Excel exports and privacy." />
+<link rel="canonical" href="https://2chil.github.io/PayAppOrbit/faq.html" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#070b16" />
+<meta property="og:site_name" content="PayAppOrbit" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="PayAppOrbit — FAQ" />
+<meta property="og:description" content="Common questions about the free local pay application, Schedule of Values and lien waiver generator." />
+<meta property="og:url" content="https://2chil.github.io/PayAppOrbit/faq.html" />
+<meta property="og:image" content="https://2chil.github.io/PayAppOrbit/assets/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is a pay application?", "acceptedAnswer": { "@type": "Answer", "text": "A pay application is a contractor's formal monthly request for payment. It usually has a summary page (G702-style, Lines 1–9: contract sum, change orders, completed and stored work to date, retainage, previous certificates and current payment due) and a continuation sheet (G703-style, Schedule of Values lines with work completed this period, stored materials, percent complete and balance to finish)." } },
+    { "@type": "Question", "name": "Is PayAppOrbit free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Building the pay application, rolling it into the next period, generating lien waivers and downloading the PDF, Excel workbook and CSV are free and unlimited, with no watermark and no PayAppOrbit branding on the documents." } },
+    { "@type": "Question", "name": "Are my figures uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. Everything stays in your browser tab: calculations, preview, PDF generation and Excel export. Project data is saved only in your browser's localStorage. There is no upload endpoint and no analytics or external script on the site." } },
+    { "@type": "Question", "name": "Is this the official AIA G702/G703 form?", "acceptedAnswer": { "@type": "Answer", "text": "No. PayAppOrbit produces G702/G703-style documents with its own layout and naming and is not affiliated with or endorsed by The American Institute of Architects. AIA, G702 and G703 are trademarks of AIA — purchase the official forms from AIA if your contract requires them." } },
+    { "@type": "Question", "name": "How is retainage calculated?", "acceptedAnswer": { "@type": "Answer", "text": "Retainage is calculated as two separate percentages: one on completed work (columns D + E) and one on stored materials (column F). Line 5a is the retainage on completed work, 5b on stored material, Line 5 is their sum, and Line 6 (total earned less retainage) is Line 4 minus Line 5." } },
+    { "@type": "Question", "name": "How do change orders affect the pay application?", "acceptedAnswer": { "@type": "Answer", "text": "Approved change orders are added to Line 2 (net change by change orders) and automatically appear as their own Schedule of Values lines, so column C always ties to Line 3 (contract sum to date). Pending change orders are shown in the log but excluded until you mark them approved." } },
+    { "@type": "Question", "name": "How does rollover to the next application work?", "acceptedAnswer": { "@type": "Answer", "text": "When you create the next application, PayAppOrbit archives the current one, adds column E (work completed this period) into column D on every line, carries column F (materials stored) forward, sets this period to zero, copies Line 6 (total earned less retainage) into the new Line 7 (less previous certificates for payment), increments the application number and advances the period dates." } },
+    { "@type": "Question", "name": "What does the validation check?", "acceptedAnswer": { "@type": "Answer", "text": "It flags an SOV whose column C total does not equal Contract Sum to Date (Line 3), over-billed lines where total completed & stored exceeds the scheduled value, negative values, duplicate item numbers, a missing or reversed billing period, a negative current payment due, previous certificates exceeding Line 6, and pending change orders excluded from Line 2." } },
+    { "@type": "Question", "name": "Which states have statutory lien waiver forms?", "acceptedAnswer": { "@type": "Answer", "text": "Statutory waiver formats are included for Arizona, California, Florida, Georgia, Massachusetts, Michigan, Missouri, Mississippi, Nevada, Texas, Utah and Wyoming, each with its statute citation. Where a state prescribes only certain forms (for example Massachusetts, Missouri, Wyoming, Utah, Georgia, Mississippi or Florida), the other waiver types are clearly marked as standard non-statutory forms. Other states use a standard consensus form." } },
+    { "@type": "Question", "name": "What is the difference between a conditional and an unconditional lien waiver?", "acceptedAnswer": { "@type": "Answer", "text": "A conditional waiver becomes effective only when the stated payment is actually received. An unconditional waiver is effective when signed, whether or not you are later paid — sign it only after the money has cleared." } },
+    { "@type": "Question", "name": "What exports are available?", "acceptedAnswer": { "@type": "Answer", "text": "A Letter-size vector PDF (application summary and continuation sheet, or the selected lien waiver), an Excel workbook with live formulas for the Schedule of Values, change order log and summary, a Schedule of Values CSV, and a JSON backup of the whole project." } },
+    { "@type": "Question", "name": "What will PayAppOrbit Pro include?", "acceptedAnswer": { "@type": "Answer", "text": "Pro is planned as a one-time $19 lifetime upgrade: unlimited saved projects, a multi-state lien waiver ZIP bundle, a custom company logo on the PDF, Schedule of Values import from Excel/CSV and priority support. It is not on sale yet — everything live today is free." } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="PayAppOrbit home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1205" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4h9l3 3h4v13z"/><path d="M8 11h8M8 15h5"/></svg></span>
+      <span>PayApp<em>Orbit</em></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
+      <a href="index.html#tool">Tool</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#waivers">Lien waivers</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="index.html#tool" class="nav-cta">Create a pay app</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="container-narrow">
+    <h1>Frequently asked questions</h1>
+    <p class="doc-lead">Everything about PayAppOrbit's free local pay application, Schedule of Values and lien waiver generator.</p>
+
+    <div class="doc-faq" style="margin-top:24px;">
+      <details open>
+        <summary>What is a pay application?</summary>
+        <p>A pay application is a contractor's formal monthly request for payment. It usually has a summary page (G702-style, Lines 1–9: contract sum, change orders, completed and stored work to date, retainage, previous certificates and current payment due) and a continuation sheet (G703-style, Schedule of Values lines with work completed this period, stored materials, percent complete and balance to finish).</p>
+      </details>
+      <details>
+        <summary>Is PayAppOrbit free?</summary>
+        <p>Yes. Building the pay application, rolling it into the next period, generating lien waivers and downloading the PDF, Excel workbook and CSV are free and unlimited, with no watermark and no PayAppOrbit branding on the documents.</p>
+      </details>
+      <details>
+        <summary>Are my figures uploaded to a server?</summary>
+        <p>No. Everything stays in your browser tab: calculations, preview, PDF generation and Excel export. Project data is saved only in your browser's localStorage. There is no upload endpoint and no analytics or external script on the site.</p>
+      </details>
+      <details>
+        <summary>Is this the official AIA G702/G703 form?</summary>
+        <p>No. PayAppOrbit produces G702/G703-<em>style</em> documents with its own layout and naming and is not affiliated with or endorsed by The American Institute of Architects. AIA, G702 and G703 are trademarks of AIA — purchase the official forms from AIA if your contract requires them.</p>
+      </details>
+      <details>
+        <summary>How is retainage calculated?</summary>
+        <p>Retainage is calculated as two separate percentages: one on completed work (columns D + E) and one on stored materials (column F). Line 5a is the retainage on completed work, 5b on stored material, Line 5 is their sum, and Line 6 (total earned less retainage) is Line 4 minus Line 5.</p>
+      </details>
+      <details>
+        <summary>How do change orders affect the pay application?</summary>
+        <p>Approved change orders are added to Line 2 (net change by change orders) and automatically appear as their own Schedule of Values lines, so column C always ties to Line 3 (contract sum to date). Pending change orders are shown in the log but excluded until you mark them approved.</p>
+      </details>
+      <details>
+        <summary>How does rollover to the next application work?</summary>
+        <p>When you create the next application, PayAppOrbit archives the current one, adds column E (work completed this period) into column D on every line, carries column F (materials stored) forward, sets this period to zero, copies Line 6 (total earned less retainage) into the new Line 7 (less previous certificates for payment), increments the application number and advances the period dates.</p>
+      </details>
+      <details>
+        <summary>What does the validation check?</summary>
+        <p>It flags an SOV whose column C total does not equal Contract Sum to Date (Line 3), over-billed lines where total completed &amp; stored exceeds the scheduled value, negative values, duplicate item numbers, a missing or reversed billing period, a negative current payment due, previous certificates exceeding Line 6, and pending change orders excluded from Line 2.</p>
+      </details>
+      <details>
+        <summary>Which states have statutory lien waiver forms?</summary>
+        <p>Statutory waiver formats are included for Arizona, California, Florida, Georgia, Massachusetts, Michigan, Missouri, Mississippi, Nevada, Texas, Utah and Wyoming, each with its statute citation. Where a state prescribes only certain forms (for example Massachusetts, Missouri, Wyoming, Utah, Georgia, Mississippi or Florida), the other waiver types are clearly marked as standard non-statutory forms. Other states use a standard consensus form.</p>
+      </details>
+      <details>
+        <summary>What is the difference between a conditional and an unconditional lien waiver?</summary>
+        <p>A conditional waiver becomes effective only when the stated payment is actually received. An unconditional waiver is effective when signed, whether or not you are later paid — sign it only after the money has cleared.</p>
+      </details>
+      <details>
+        <summary>What exports are available?</summary>
+        <p>A Letter-size vector PDF (application summary and continuation sheet, or the selected lien waiver), an Excel workbook with live formulas for the Schedule of Values, change order log and summary, a Schedule of Values CSV, and a JSON backup of the whole project.</p>
+      </details>
+      <details>
+        <summary>What will PayAppOrbit Pro include?</summary>
+        <p>Pro is planned as a one-time $19 lifetime upgrade: unlimited saved projects, a multi-state lien waiver ZIP bundle, a custom company logo on the PDF, Schedule of Values import from Excel/CSV and priority support. It is not on sale yet — everything live today is free.</p>
+      </details>
+    </div>
+
+    <p style="margin-top:26px;"><a class="btn-primary" href="index.html#tool">Create a pay application</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div><strong>PayAppOrbit</strong> · Free local pay application, schedule of values &amp; lien waiver generator — 100% in your browser.</div>
+      <div class="footer-links">
+        <a href="index.html#tool">Open the tool</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://runlocaltools.com/">RunLocalTools</a>
+      </div>
+    </div>
+    <p class="footer-note">G702/G703-style forms — not an official AIA document; not affiliated with or endorsed by The American Institute of Architects. Lien waiver templates and all figures are provided for convenience only and are not legal, tax or accounting advice.</p>
+  </div>
+  <div class="container footer-network">
+    <span>More free local tools by <a href="https://runlocaltools.com/">RunLocalTools</a>:</span>
+    <a href="https://snipbg.runlocaltools.com/">SnipBG</a>
+    <a href="https://textorbit.runlocaltools.com/">TextOrbit</a>
+    <a href="https://signlane.runlocaltools.com/">SignLane</a>
+    <a href="https://saveimageas.runlocaltools.com/">Save Image As</a>
+    <a href="https://gridtosheet.runlocaltools.com/">GridToSheet</a>
+    <a href="https://waveorbit.runlocaltools.com/">WaveOrbit</a>
+    <a href="https://upscalenest.runlocaltools.com/">UpscaleNest</a>
+    <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
+  </div>
+</footer>
+<script>
+  (function(){ var t=document.getElementById('navToggle'), n=document.getElementById('siteNav'); if(t&&n) t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.setAttribute('aria-expanded', o?'true':'false'); }); })();
+</script>
+</body>
+</html>

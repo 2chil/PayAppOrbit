@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — PayAppOrbit Local Pay Application &amp; Lien Waiver Generator</title>
+<meta name="description" content="About PayAppOrbit: a free, 100% browser-local construction pay application, Schedule of Values and lien waiver generator. No upload, no account, no watermark." />
+<link rel="canonical" href="https://2chil.github.io/PayAppOrbit/about.html" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#070b16" />
+<meta property="og:site_name" content="PayAppOrbit" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About PayAppOrbit" />
+<meta property="og:description" content="A free local construction pay application, Schedule of Values and lien waiver generator that never uploads your project data." />
+<meta property="og:url" content="https://2chil.github.io/PayAppOrbit/about.html" />
+<meta property="og:image" content="https://2chil.github.io/PayAppOrbit/assets/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="PayAppOrbit home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1205" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4h9l3 3h4v13z"/><path d="M8 11h8M8 15h5"/></svg></span>
+      <span>PayApp<em>Orbit</em></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
+      <a href="index.html#tool">Tool</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#waivers">Lien waivers</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="index.html#tool" class="nav-cta">Create a pay app</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="container-narrow">
+    <h1>About PayAppOrbit</h1>
+    <p class="doc-lead">PayAppOrbit is a free construction pay application, Schedule of Values and lien waiver generator that runs entirely inside your browser — part of the <a href="https://runlocaltools.com/">RunLocalTools</a> family of private, no-upload tools.</p>
+
+    <div class="card" style="margin-top:24px;">
+      <strong>Why we built it:</strong> US subcontractors and small general contractors bill every month on a Schedule of Values. Spreadsheet templates make you carry last month's totals forward by hand, and most pay application software charges $40–$250 a month and stores contract values in the cloud. A monthly billing form should not cost a subscription or leak your job data.
+    </div>
+
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>Pay application (G702/G703-style)</strong> — application summary Lines 1–9 and continuation sheet columns A–I, calculated to the cent as you type.</li>
+      <li><strong>Schedule of Values</strong> — item no., description, scheduled value, work completed previously (D), this period (E), materials presently stored (F), total to date (G), percent complete, balance to finish (H) and line retainage (I).</li>
+      <li><strong>Retainage</strong> — separate percentages for completed work (5a) and stored materials (5b).</li>
+      <li><strong>Change orders</strong> — approved change orders update Line 2 and add their own SOV line so column C always ties to the contract sum to date; pending orders are listed but excluded.</li>
+      <li><strong>Monthly rollover</strong> — one click archives the application, moves this period's work into column D, carries stored materials forward, copies Line 6 into the next Line 7 and advances the application number and period dates. Previous applications stay in the browser and can be reopened or re-exported.</li>
+      <li><strong>Validation</strong> — flags an SOV that does not tie to Line 3, over-billed lines, negative entries, duplicate item numbers, missing period dates and negative amounts due.</li>
+      <li><strong>Lien waivers</strong> — conditional/unconditional progress and final waivers with statutory citations for 12 states (AZ, CA, FL, GA, MA, MI, MO, MS, NV, TX, UT, WY), plus standard consensus forms for the other states. Notarization requirements are flagged where the statute requires it.</li>
+      <li><strong>Exports</strong> — Letter-size vector PDF packet (summary + continuation sheet), Excel workbook with live formulas (SheetJS), Schedule of Values CSV and a JSON backup.</li>
+      <li><strong>Planned Pro ($19 one-time)</strong> — unlimited saved projects, multi-state lien waiver ZIP, company logo on the PDF, SOV import from Excel/CSV. Not on sale yet; everything live today is free.</li>
+    </ul>
+
+    <h2>How it stays private</h2>
+    <p>There is no backend. Every contract amount, line item, change order and waiver field stays in the tab you have open. The PDF is generated with pdf-lib on your device; the Excel workbook with SheetJS; projects are saved only in your browser's localStorage. There are no analytics scripts, no ads, no cookies and no external requests — fonts and libraries are served from this site itself. See the <a href="privacy.html">privacy policy</a>.</p>
+
+    <h2>Honest limits</h2>
+    <ul>
+      <li>PayAppOrbit produces G702/G703-<em>style</em> documents with its own layout. It is <strong>not an official AIA form</strong> and is not affiliated with or endorsed by The American Institute of Architects. AIA, G702 and G703 are trademarks of AIA — buy the official forms from AIA if your contract requires them.</li>
+      <li>Lien waiver templates and all figures are provided for convenience only and are <strong>not legal, tax or accounting advice</strong>. Lien law varies by state and changes; read the cited statute and have counsel review before signing.</li>
+      <li>PayAppOrbit creates files — it does not email, e-sign, or submit anything for you.</li>
+      <li>Work is saved automatically in this browser only. Use <strong>Save JSON</strong> to keep a portable backup before clearing browser data or switching devices.</li>
+    </ul>
+
+    <h2>Open-source components</h2>
+    <p>Built with <a href="https://github.com/Hopding/pdf-lib">pdf-lib</a> (MIT), <a href="https://github.com/Hopding/fontkit">@pdf-lib/fontkit</a> (MIT), <a href="https://sheetjs.com/">SheetJS Community Edition</a> (Apache-2.0), <a href="https://fonts.google.com/specimen/Nanum+Gothic">NanumGothic</a> (SIL OFL 1.1) and <a href="https://fonts.google.com/specimen/M+PLUS+1p">M PLUS 1p</a> (SIL OFL 1.1). Full notices are in <a href="THIRD_PARTY_LICENSES.md">THIRD_PARTY_LICENSES.md</a>.</p>
+
+    <p style="margin-top:26px;"><a class="btn-primary" href="index.html#tool">Create a pay application</a></p>
+    <p style="margin-top:18px;" class="small">Guides: <a href="pay-application-template.html">Pay application template</a> · <a href="schedule-of-values-template.html">Schedule of Values template</a> · <a href="lien-waiver-form.html">Lien waiver form by state</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div><strong>PayAppOrbit</strong> · Free local pay application, schedule of values &amp; lien waiver generator — 100% in your browser.</div>
+      <div class="footer-links">
+        <a href="index.html#tool">Open the tool</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://runlocaltools.com/">RunLocalTools</a>
+      </div>
+    </div>
+    <p class="footer-note">G702/G703-style forms — not an official AIA document; not affiliated with or endorsed by The American Institute of Architects. Lien waiver templates and all figures are provided for convenience only and are not legal, tax or accounting advice.</p>
+  </div>
+  <div class="container footer-network">
+    <span>More free local tools by <a href="https://runlocaltools.com/">RunLocalTools</a>:</span>
+    <a href="https://snipbg.runlocaltools.com/">SnipBG</a>
+    <a href="https://textorbit.runlocaltools.com/">TextOrbit</a>
+    <a href="https://signlane.runlocaltools.com/">SignLane</a>
+    <a href="https://saveimageas.runlocaltools.com/">Save Image As</a>
+    <a href="https://gridtosheet.runlocaltools.com/">GridToSheet</a>
+    <a href="https://waveorbit.runlocaltools.com/">WaveOrbit</a>
+    <a href="https://upscalenest.runlocaltools.com/">UpscaleNest</a>
+    <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
+  </div>
+</footer>
+<script>
+  (function(){ var t=document.getElementById('navToggle'), n=document.getElementById('siteNav'); if(t&&n) t.addEventListener('click', function(){ var o=n.classList.toggle('open'); t.setAttribute('aria-expanded', o?'true':'false'); }); })();
+</script>
+</body>
+</html>

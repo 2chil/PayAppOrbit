@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PayAppOrbit — Free Pay Application, Schedule of Values &amp; Lien Waiver Generator (Local, No Upload)</title>
+<meta name="description" content="Create a construction pay application with Schedule of Values, retainage, change orders and rollover to the next month, plus statutory lien waiver forms for 12 states. 100% in your browser — vector PDF, Excel and CSV, no upload, no watermark." />
+<link rel="canonical" href="https://2chil.github.io/PayAppOrbit/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#070b16" />
+<meta property="og:site_name" content="PayAppOrbit" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="PayAppOrbit — Free Local Pay Application, SOV &amp; Lien Waiver Generator" />
+<meta property="og:description" content="G702/G703-style pay applications with retainage, change orders and monthly rollover, plus statutory lien waivers for 12 states. Runs 100% in your browser — no upload, no watermark." />
+<meta property="og:url" content="https://2chil.github.io/PayAppOrbit/" />
+<meta property="og:image" content="https://2chil.github.io/PayAppOrbit/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="PayAppOrbit — local pay application and lien waiver generator" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="PayAppOrbit — Free Local Pay Application, SOV &amp; Lien Waiver Generator" />
+<meta name="twitter:description" content="G702/G703-style pay applications with retainage and rollover, plus statutory lien waivers for 12 states. 100% in your browser." />
+<meta name="twitter:image" content="https://2chil.github.io/PayAppOrbit/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://2chil.github.io/PayAppOrbit/#website",
+      "name": "PayAppOrbit",
+      "url": "https://2chil.github.io/PayAppOrbit/",
+      "description": "Free in-browser construction pay application, schedule of values and lien waiver generator — nothing is uploaded."
+    },
+    {
+      "@type": "WebApplication",
+      "name": "PayAppOrbit — Local Pay Application, Schedule of Values & Lien Waiver Generator",
+      "url": "https://2chil.github.io/PayAppOrbit/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Modern browser with JavaScript (Chrome, Edge, Firefox, Safari)",
+      "offers": [
+        { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free" }
+      ],
+      "featureList": [
+        "G702/G703-style Application for Payment summary (Lines 1–9) and continuation sheet (Columns A–I)",
+        "Schedule of Values with automatic totals, percent complete, balance to finish and line retainage",
+        "Retainage percentages for completed work and stored materials, calculated separately",
+        "Change order log: approved change orders update the contract sum and add SOV lines automatically",
+        "One-click rollover to the next application — prior work completed carries to column D and previous certificates to Line 7",
+        "Validation checks before you send: SOV ties to contract sum, over-billing, negative entries, duplicate item numbers, missing period",
+        "Statutory lien waiver generator: conditional/unconditional progress and final waivers for 12 statutory states (AZ, CA, FL, GA, MA, MI, MO, MS, NV, TX, UT, WY) with statutory citations, plus consensus forms for all other states",
+        "Letter-size vector PDF, Excel workbook with live formulas (SheetJS) and CSV export — no watermark",
+        "Local project storage in the browser and JSON backup/restore",
+        "100% browser-local processing: no upload, no account, no server storage"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://2chil.github.io/PayAppOrbit/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is PayAppOrbit really free and without a watermark?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Building a pay application, rolling it into the next period, generating lien waivers and downloading the PDF, Excel and CSV files are free and unlimited. The PDF carries no watermark and no PayAppOrbit branding." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my project figures uploaded anywhere?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Every contract amount, line item, change order and waiver field stays in your browser tab. The PDF is generated on your device with pdf-lib and project data is saved only in your browser storage. There is no upload endpoint and no external script." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this the official AIA G702 or G703 form?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. PayAppOrbit produces G702/G703-style documents with its own layout and naming. It is not affiliated with or endorsed by The American Institute of Architects. AIA, G702 and G703 are trademarks of AIA — buy the official forms from AIA if your contract requires them." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the rollover to the next pay application work?",
+          "acceptedAnswer": { "@type": "Answer", "text": "When you create the next application, PayAppOrbit adds this period's completed work (column E) into column D (work completed from previous application), carries stored materials forward, resets this period to zero and copies this application's Line 6 (total earned less retainage) into the new Line 7 (less previous certificates for payment). It also updates the application number and period dates." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which states have statutory lien waiver forms?",
+          "acceptedAnswer": { "@type": "Answer", "text": "PayAppOrbit includes statutory-format waivers for Arizona, California, Florida, Georgia, Massachusetts, Michigan, Missouri, Mississippi, Nevada, Texas, Utah and Wyoming, with the statute citation for each form. Other states use a standard consensus form clearly marked as non-statutory. It is not legal advice." }
+        },
+        {
+          "@type": "Question",
+          "name": "What will PayAppOrbit Pro include?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Pro is planned as a one-time $19 lifetime upgrade with unlimited saved projects, a multi-state lien waiver ZIP bundle, a custom company logo, Schedule of Values import from Excel/CSV and priority support. It is not on sale yet — everything live today is free." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="PayAppOrbit home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a1205" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4h9l3 3h4v13z"/><path d="M8 11h8M8 15h5"/></svg>
+      </span>
+      <span>PayApp<em>Orbit</em></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
+      <a href="#tool">Tool</a>
+      <a href="#how">How it works</a>
+      <a href="#why">Why PayAppOrbit</a>
+      <a href="#waivers">Lien waivers</a>
+      <a href="#pro">Pro</a>
+      <a href="#guides">Guides</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="#tool" class="nav-cta">Create a pay app</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow"><span class="dot"></span>100% In-Browser Pay Application Suite · Nothing is uploaded</span>
+      <h1>Pay applications, SOV &amp; <span class="grad">lien waivers</span> in minutes</h1>
+      <p class="lead">Build a G702/G703-style application for payment with a Schedule of Values, retainage, change orders and stored materials — then roll it into next month with one click. Generate statutory lien waivers for 12 states and download a clean Letter PDF, Excel workbook or CSV. Free, with no sign-up and no watermark. Everything runs on your device.</p>
+      <div class="trust-row" aria-label="Highlights">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No uploads</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>100% on-device</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No watermark</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free &amp; unlimited</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-section" id="tool">
+    <div class="container">
+      <div class="tool-shell" id="toolShell">
+        <div class="builder-toolbar">
+          <div class="mode-tabs" role="group" aria-label="Tool mode">
+            <button type="button" class="mode-tab" id="modePay" data-mode="pay" aria-pressed="true">Pay Application</button>
+            <button type="button" class="mode-tab" id="modeWaiver" data-mode="waiver" aria-pressed="false">Lien Waiver</button>
+          </div>
+          <div class="builder-actions">
+            <button type="button" class="btn-secondary btn-sm" id="sampleBtn">Load sample</button>
+            <button type="button" class="btn-ghost btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn-secondary btn-sm" id="downloadXlsxBtn">Excel (.xlsx)</button>
+            <button type="button" class="btn-secondary btn-sm" id="downloadCsvBtn">CSV</button>
+            <button type="button" class="btn-primary btn-sm" id="downloadPdfBtn">Download PDF</button>
+          </div>
+        </div>
+
+        <div class="mobile-tabs" role="tablist">
+          <button type="button" class="mobile-tab active" id="tabEdit" aria-pressed="true">Edit</button>
+          <button type="button" class="mobile-tab" id="tabPreview" aria-pressed="false">Preview</button>
+        </div>
+
+        <div class="workspace" id="workspace" data-tab="edit">
+          <div class="form-panel" id="formPanel">
+
+            <!-- ================= PAY APPLICATION ================= -->
+            <div id="payPanel">
+              <section class="panel-block">
+                <h2>Project &amp; application</h2>
+                <div class="grid-2">
+                  <label class="full"><span>Project name</span><input id="projName" type="text" autocomplete="off" placeholder="e.g. Maple Ridge Elementary — Electrical" /></label>
+                  <label><span>Project / job number</span><input id="projNumber" type="text" autocomplete="off" /></label>
+                  <label><span>Contract date</span><input id="contractDate" type="date" /></label>
+                  <label class="full"><span>Project address / job location</span><input id="siteAddress" type="text" autocomplete="off" /></label>
+                  <label><span>Owner (or GC billing party)</span><input id="ownerName" type="text" autocomplete="off" /></label>
+                  <label><span>Owner address</span><input id="ownerAddress" type="text" autocomplete="off" /></label>
+                  <label class="full"><span>Architect (optional)</span><input id="architectName" type="text" autocomplete="off" /></label>
+                  <label><span>Application No.</span><input id="appNo" type="number" min="1" step="1" value="1" /></label>
+                  <label><span>Application date</span><input id="appDate" type="date" /></label>
+                  <label><span>Period from</span><input id="periodFrom" type="date" /></label>
+                  <label><span>Period to</span><input id="periodTo" type="date" /></label>
+                  <label><span>Original contract sum (Line 1)</span><input id="contractSum" type="number" min="0" step="0.01" inputmode="decimal" /></label>
+                  <label><span>Previous certificates — Line 7</span><input id="prevEarned" type="number" step="0.01" inputmode="decimal" /></label>
+                  <label><span>Retainage — completed work (%)</span><input id="retWorkPct" type="number" min="0" max="100" step="0.01" value="10" /></label>
+                  <label><span>Retainage — stored materials (%)</span><input id="retStoredPct" type="number" min="0" max="100" step="0.01" value="10" /></label>
+                </div>
+                <p class="small" style="margin:8px 0 0;">Line 7 auto-fills from the previous application when you roll over. Enter it by hand only when importing an existing billing history.</p>
+              </section>
+
+              <section class="panel-block">
+                <h2>Contractor (from)</h2>
+                <div class="grid-2">
+                  <label class="full"><span>Company name</span><input id="conName" type="text" autocomplete="organization" /></label>
+                  <label><span>License no. (optional)</span><input id="conLicense" type="text" autocomplete="off" /></label>
+                  <label><span>Contact person</span><input id="conContact" type="text" autocomplete="off" /></label>
+                  <label><span>Phone</span><input id="conPhone" type="tel" autocomplete="off" /></label>
+                  <label><span>Email</span><input id="conEmail" type="email" autocomplete="off" /></label>
+                  <label class="full"><span>Address</span><input id="conAddress" type="text" autocomplete="off" /></label>
+                </div>
+              </section>
+
+              <section class="panel-block">
+                <div class="block-head">
+                  <h2>Schedule of Values <span class="small" style="font-weight:400;">(Columns A–I)</span></h2>
+                  <button type="button" class="btn-secondary btn-sm" id="addLineBtn">+ Add line</button>
+                </div>
+                <div class="sov-head">
+                  <span class="tie-badge" id="tieBadge">—</span>
+                  <span class="small">E = work completed this period · F = materials presently stored (total at period end)</span>
+                </div>
+                <div id="sovList"></div>
+                <p class="small" id="sovEmpty" hidden style="margin:6px 0 0;">No Schedule of Values lines yet. Add a line or press “Load sample”.</p>
+              </section>
+
+              <section class="panel-block">
+                <div class="block-head">
+                  <h2>Change orders</h2>
+                  <button type="button" class="btn-secondary btn-sm" id="addCoBtn">+ Add change order</button>
+                </div>
+                <p class="small" style="margin:0 0 8px;">Approved change orders add to Line 2 (net changes) and automatically add a matching SOV line so the Schedule of Values ties to the contract sum. Pending change orders are listed but excluded until approved.</p>
+                <div id="coList"></div>
+                <p class="small" id="coEmpty" hidden style="margin:6px 0 0;">No change orders.</p>
+              </section>
+
+              <section class="panel-block">
+                <h2>Application summary <span class="small" style="font-weight:400;">(Lines 1–9)</span></h2>
+                <table class="summary-table" id="summaryTable">
+                  <tbody>
+                    <tr data-line="1"><td>1. Original contract sum</td><td id="sum1">$0.00</td></tr>
+                    <tr data-line="2"><td>2. Net change by change orders</td><td id="sum2">$0.00</td></tr>
+                    <tr data-line="3"><td>3. Contract sum to date (1 ± 2)</td><td id="sum3">$0.00</td></tr>
+                    <tr data-line="4"><td>4. Total completed and stored to date</td><td id="sum4">$0.00</td></tr>
+                    <tr class="sub" data-line="5a"><td>5a. Retainage — completed work</td><td id="sum5a">$0.00</td></tr>
+                    <tr class="sub" data-line="5b"><td>5b. Retainage — stored materials</td><td id="sum5b">$0.00</td></tr>
+                    <tr data-line="5"><td>5. Total retainage (5a + 5b)</td><td id="sum5">$0.00</td></tr>
+                    <tr data-line="6"><td>6. Total earned less retainage (4 − 5)</td><td id="sum6">$0.00</td></tr>
+                    <tr data-line="7"><td>7. Less previous certificates for payment</td><td id="sum7">$0.00</td></tr>
+                    <tr class="major" data-line="8"><td>8. CURRENT PAYMENT DUE (6 − 7)</td><td id="sum8">$0.00</td></tr>
+                    <tr data-line="9"><td>9. Balance to finish, including retainage (3 − 6)</td><td id="sum9">$0.00</td></tr>
+                  </tbody>
+                </table>
+                <div class="issue-box ok" id="issueBox">Ready to send.</div>
+              </section>
+
+              <section class="panel-block">
+                <div class="block-head">
+                  <h2>Rollover &amp; previous applications</h2>
+                  <button type="button" class="btn-secondary btn-sm" id="rolloverBtn">Create next application (#2)</button>
+                </div>
+                <p class="small" style="margin:0 0 8px;">Rollover archives this application, adds column E into column D on every line, carries materials stored forward, resets this period to zero, copies Line 6 into the new Line 7 and advances the application number and period dates.</p>
+                <div id="historyList"></div>
+                <p class="small" id="historyEmpty" style="margin:6px 0 0;">No previous applications archived yet.</p>
+              </section>
+
+              <section class="panel-block">
+                <div class="block-head">
+                  <h2>Local backup (JSON)</h2>
+                  <div class="inline-actions">
+                    <button type="button" class="btn-secondary btn-sm" id="jsonExportBtn">Save JSON</button>
+                    <input type="file" id="jsonInput" accept="application/json,.json" hidden />
+                    <button type="button" class="btn-secondary btn-sm" id="jsonImportBtn">Load JSON</button>
+                  </div>
+                </div>
+                <p class="small" style="margin:4px 0 4px;">Downloads the whole project (lines, change orders, history, waiver settings) as a JSON file, or restores one you saved earlier. Your work is also saved automatically in this browser only.</p>
+              </section>
+            </div>
+
+            <!-- ================= LIEN WAIVER ================= -->
+            <div id="waiverPanel" hidden>
+              <section class="panel-block">
+                <h2>State &amp; waiver type</h2>
+                <div class="grid-2">
+                  <label><span>State</span><select id="waiverState"></select></label>
+                  <label><span>Waiver type</span>
+                    <select id="waiverType">
+                      <option value="conditional-progress">Conditional — Progress</option>
+                      <option value="unconditional-progress">Unconditional — Progress</option>
+                      <option value="conditional-final">Conditional — Final</option>
+                      <option value="unconditional-final">Unconditional — Final</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="issue-box" id="waiverInfo" style="margin-top:10px;"></div>
+                <p class="small" style="margin:8px 0 0;">Conditional = effective only when the stated payment is actually received. Unconditional = effective when signed, whether or not you are later paid. Sign the unconditional form only after the money clears.</p>
+              </section>
+
+              <section class="panel-block">
+                <h2>Parties &amp; payment</h2>
+                <div class="grid-2">
+                  <label><span>Customer (party you contracted with)</span><input id="wCustomer" type="text" autocomplete="off" /></label>
+                  <label><span>Owner (property owner)</span><input id="wOwner" type="text" autocomplete="off" /></label>
+                  <label class="full"><span>Property / job location</span><input id="wProperty" type="text" autocomplete="off" /></label>
+                  <label class="full"><span>Work / labor and materials supplied</span><input id="wWorkDesc" type="text" autocomplete="off" placeholder="e.g. Electrical, lighting and low-voltage work" /></label>
+                  <label><span>Through date</span><input id="wThroughDate" type="date" /></label>
+                  <label><span>Sign date</span><input id="wSignDate" type="date" /></label>
+                  <label><span>Payment amount</span><input id="wAmount" type="number" step="0.01" inputmode="decimal" /></label>
+                  <label><span>Retainage amount (reserved)</span><input id="wRetainage" type="number" step="0.01" inputmode="decimal" /></label>
+                  <label><span>Check maker</span><input id="wCheckMaker" type="text" autocomplete="off" /></label>
+                  <label><span>Check payable to</span><input id="wCheckPayee" type="text" autocomplete="off" /></label>
+                  <label><span>Disputed / unpaid amount</span><input id="wDisputed" type="number" step="0.01" inputmode="decimal" /></label>
+                  <label><span>Lender / mortgagee (MA form)</span><input id="wLender" type="text" autocomplete="off" /></label>
+                  <label><span>City</span><input id="wCity" type="text" autocomplete="off" /></label>
+                  <label><span>County</span><input id="wCounty" type="text" autocomplete="off" /></label>
+                  <label><span>Signer name</span><input id="wSignerName" type="text" autocomplete="off" /></label>
+                  <label><span>Signer title</span><input id="wSignerTitle" type="text" autocomplete="off" /></label>
+                </div>
+                <p class="small" style="margin:8px 0 0;">Payment amount defaults to Line 8 (current payment due) and retainage to Line 5. Change them here if you are waiving a different payment or the final retention release.</p>
+              </section>
+
+              <section class="panel-block">
+                <div class="block-head">
+                  <h2>Download</h2>
+                  <div class="inline-actions">
+                    <button type="button" class="btn-secondary btn-sm" id="waiverSyncBtn">Reset from pay app</button>
+                    <button type="button" class="btn-primary btn-sm" id="waiverPdfBtn">Download waiver PDF</button>
+                  </div>
+                </div>
+                <p class="small" style="margin:4px 0 4px;">Letter-size vector PDF. The statute citation and the “not legal advice” disclaimer are printed on the waiver.</p>
+              </section>
+            </div>
+          </div>
+
+          <aside class="preview-panel" id="previewPanel">
+            <div class="preview-head">
+              <span id="previewTitle">Live preview</span>
+              <span class="small" id="previewHint">Letter · vector PDF · no watermark</span>
+            </div>
+            <div class="paper-scroll" id="paperScroll">
+              <div id="docPreview" aria-live="polite"></div>
+              <div id="waiverPreview" hidden aria-live="polite"></div>
+            </div>
+            <button type="button" class="btn-primary preview-download" id="downloadBtnBottom">Download PDF</button>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="container">
+      <p class="section-kicker">How it works</p>
+      <h2 class="section-title">From Schedule of Values to a payment-ready PDF in three steps</h2>
+      <p class="section-lead">No account, no upload, no watermark. Your figures are calculated and rendered entirely inside this browser tab.</p>
+      <div class="cards">
+        <div class="card">
+          <span class="step-num">1</span>
+          <h3>Enter the contract &amp; Schedule of Values</h3>
+          <p>Original contract sum, retainage percentages, SOV lines and approved change orders. The summary lines and continuation sheet recalculate as you type, and the tool tells you if the SOV does not tie to the contract sum.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">2</span>
+          <h3>Bill this period &amp; roll over</h3>
+          <p>Enter work completed this period (E) and materials presently stored (F). When the payment comes, press “Create next application”: prior work moves to column D, Line 6 becomes the new Line 7 and the period advances.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">3</span>
+          <h3>Download PDF, Excel &amp; the lien waiver</h3>
+          <p>Letter-size vector PDF of the summary and continuation sheet, an Excel workbook with live formulas and a CSV. Generate the matching conditional or unconditional lien waiver for your state from the same payment figures.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="container">
+      <p class="section-kicker">Why PayAppOrbit</p>
+      <h2 class="section-title">A monthly billing cycle that stays on your computer</h2>
+      <p class="section-lead">Most pay application software charges $40–$250 a month and stores your contract values in the cloud. PayAppOrbit keeps every figure on your device and charges nothing.</p>
+      <div class="cards four">
+        <div class="card">
+          <h3>100% local &amp; private</h3>
+          <p>Owner names, contract values, change orders and waiver details never leave your browser. There is no upload endpoint — you can confirm zero external requests in the Network tab.</p>
+        </div>
+        <div class="card">
+          <h3>Monthly rollover, not a one-off form</h3>
+          <p>Column E rolls into column D, stored materials carry forward, Line 6 becomes the next Line 7, and every application is archived so you can reopen and reprint it.</p>
+        </div>
+        <div class="card">
+          <h3>Change orders that tie out</h3>
+          <p>Approved change orders update Line 2 and add their own SOV line, so column C always equals the contract sum to date. Validation flags over-billing, negatives and duplicate item numbers before the GC does.</p>
+        </div>
+        <div class="card">
+          <h3>Statutory lien waivers in the same place</h3>
+          <p>Conditional and unconditional progress/final waivers for 12 statutory states with the exact statute citation, notarization flags, and consensus forms for the other states.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="waivers">
+    <div class="container">
+      <p class="section-kicker">Lien waivers</p>
+      <h2 class="section-title">Statutory waiver forms for 12 states — four types each</h2>
+      <p class="section-lead">Pick the state and whether you are waiving a progress or final payment, conditional or unconditional. The citation for the governing statute is printed on the waiver. Where a state prescribes only one or two forms, the other types are clearly marked as standard (non-statutory).</p>
+      <div class="cards four">
+        <div class="card">
+          <h3>California</h3>
+          <p>Cal. Civ. Code §§ 8132, 8134, 8136, 8138 — all four forms.</p>
+        </div>
+        <div class="card">
+          <h3>Texas</h3>
+          <p>Tex. Prop. Code § 53.284(b)–(e) — all four forms, statutory NOTICE on unconditional waivers.</p>
+        </div>
+        <div class="card">
+          <h3>Florida</h3>
+          <p>Fla. Stat. § 713.20(4)–(5) — progress and final forms, conditional/unconditional acknowledgment.</p>
+        </div>
+        <div class="card">
+          <h3>Georgia</h3>
+          <p>O.C.G.A. § 44-14-366(d), (e) — interim payment and final payment forms.</p>
+        </div>
+        <div class="card">
+          <h3>Arizona</h3>
+          <p>A.R.S. § 33-1008(D)(1)–(4) — all four forms.</p>
+        </div>
+        <div class="card">
+          <h3>Nevada</h3>
+          <p>NRS 108.2457(5)(a)–(d) — all four forms.</p>
+        </div>
+        <div class="card">
+          <h3>Utah</h3>
+          <p>Utah Code § 38-1a-802(4)(b), (c) — conditional progress and final.</p>
+        </div>
+        <div class="card">
+          <h3>Michigan</h3>
+          <p>MCL 570.1115(9)(a)–(d) — all four forms.</p>
+        </div>
+        <div class="card">
+          <h3>Mississippi</h3>
+          <p>Miss. Code Ann. § 85-7-433(1), (2) — interim and final forms, notarized.</p>
+        </div>
+        <div class="card">
+          <h3>Wyoming</h3>
+          <p>W.S. § 29-10-101(b) — statutory Lien Waiver, notarized.</p>
+        </div>
+        <div class="card">
+          <h3>Massachusetts</h3>
+          <p>M.G.L. c. 254, § 32(4) — Partial Waiver and Subordination of Lien.</p>
+        </div>
+        <div class="card">
+          <h3>Missouri</h3>
+          <p>Mo. Rev. Stat. § 429.016.27 — Unconditional Final Lien Waiver (residential).</p>
+        </div>
+      </div>
+      <p class="small" style="margin-top:14px;">All other states (AL, AK, AR, CO, CT, DE, DC, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MN, MT, NE, NH, NJ, NM, NY, NC, ND, OH, OK, OR, PA, RI, SC, SD, TN, VT, VA, WA, WV, WI) use a standard consensus form marked as non-statutory. Lien waiver templates are not legal advice — read the cited statute and have counsel review before signing.</p>
+    </div>
+  </section>
+
+  <section class="section" id="pro">
+    <div class="container">
+      <div class="pro-box">
+        <div>
+          <p class="section-kicker">Pro — planned</p>
+          <span class="pro-pill">$19 one-time · Lifetime — planned</span>
+          <h2>PayAppOrbit Pro</h2>
+          <p class="muted" style="margin:0;">A one-time $19 upgrade planned for contractors who bill every month. Everything live today stays free and unlimited.</p>
+          <ul class="pro-list">
+            <li>Unlimited saved projects (free: one project at a time)</li>
+            <li>Multi-state lien waiver ZIP bundle for a single closing package</li>
+            <li>Custom company logo on the PDF packet</li>
+            <li>Import a Schedule of Values from Excel or CSV</li>
+            <li>Priority email support</li>
+          </ul>
+        </div>
+        <div class="pro-side">
+          <div class="pro-price">$19 <small>one-time · lifetime license (planned)</small></div>
+          <span class="soon-badge">Planned — not on sale yet</span>
+          <p class="small" style="margin:0;">No checkout exists yet. The free tool above has no limits on lines, applications or downloads.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guides">
+    <div class="container">
+      <p class="section-kicker">Guides</p>
+      <h2 class="section-title">Pay application &amp; lien waiver guides</h2>
+      <p class="section-lead">Short, practical guides for the documents people make with PayAppOrbit.</p>
+      <div class="guide-grid">
+        <a class="guide-card" href="pay-application-template.html"><strong>Pay application template</strong><span>A free G702/G703-style pay application with Schedule of Values and retainage.</span></a>
+        <a class="guide-card" href="schedule-of-values-template.html"><strong>Schedule of Values template</strong><span>How to build an SOV that ties to the contract sum and survives every month.</span></a>
+        <a class="guide-card" href="lien-waiver-form.html"><strong>Lien waiver form by state</strong><span>Conditional vs unconditional, progress vs final, and the 12 statutory states.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <p class="section-kicker">FAQ</p>
+      <h2 class="section-title">Common questions</h2>
+      <div class="faq-mini">
+        <details>
+          <summary>Is PayAppOrbit really free and without a watermark?</summary>
+          <p>Yes. Building a pay application, rolling it into the next period, generating lien waivers and downloading the PDF, Excel and CSV files are free and unlimited. The PDF carries no watermark and no PayAppOrbit branding.</p>
+        </details>
+        <details>
+          <summary>Are my project figures uploaded anywhere?</summary>
+          <p>No. Every contract amount, line item, change order and waiver field stays in your browser tab. The PDF is generated on your device with pdf-lib and project data is saved only in your browser storage. There is no upload endpoint and no external script.</p>
+        </details>
+        <details>
+          <summary>Is this the official AIA G702 or G703 form?</summary>
+          <p>No. PayAppOrbit produces G702/G703-style documents with its own layout and naming. It is not affiliated with or endorsed by The American Institute of Architects. AIA, G702 and G703 are trademarks of AIA — buy the official forms from AIA if your contract requires them.</p>
+        </details>
+        <details>
+          <summary>How does the rollover to the next pay application work?</summary>
+          <p>When you create the next application, PayAppOrbit adds this period's completed work (column E) into column D, carries stored materials forward, resets this period to zero, copies Line 6 into the new Line 7 and advances the application number and period dates.</p>
+        </details>
+      </div>
+      <p style="margin-top:16px;"><a class="btn-secondary btn-sm" href="faq.html">Read all FAQ</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <strong>PayAppOrbit</strong> · Free local pay application, schedule of values &amp; lien waiver generator — 100% in your browser.
+      </div>
+      <div class="footer-links">
+        <a href="#tool">Open the tool</a>
+        <a href="#guides">Guides</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://runlocaltools.com/">RunLocalTools — more private browser tools</a>
+      </div>
+    </div>
+    <p class="footer-note">G702/G703-style forms — not an official AIA document; not affiliated with or endorsed by The American Institute of Architects. Lien waiver templates and all figures are provided for convenience only and are not legal, tax or accounting advice.</p>
+  </div>
+  <div class="container footer-network">
+    <span>More free local tools by <a href="https://runlocaltools.com/">RunLocalTools</a>:</span>
+    <a href="https://snipbg.runlocaltools.com/">SnipBG</a>
+    <a href="https://textorbit.runlocaltools.com/">TextOrbit</a>
+    <a href="https://signlane.runlocaltools.com/">SignLane</a>
+    <a href="https://saveimageas.runlocaltools.com/">Save Image As</a>
+    <a href="https://gridtosheet.runlocaltools.com/">GridToSheet</a>
+    <a href="https://waveorbit.runlocaltools.com/">WaveOrbit</a>
+    <a href="https://upscalenest.runlocaltools.com/">UpscaleNest</a>
+    <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script src="assets/vendor/fontkit.umd.min.js"></script>
+<script src="assets/vendor/xlsx.full.min.js"></script>
+<script src="assets/lienwaivers.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
