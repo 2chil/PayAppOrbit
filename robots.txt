@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://runlocaltools.com/PayAppOrbit/sitemap.xml
+Sitemap: https://payapporbit.runlocaltools.com/sitemap.xml

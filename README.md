@@ -1,6 +1,6 @@
 # PayAppOrbit — Local Pay Application, Schedule of Values & Lien Waiver Generator
 
-**Live:** https://runlocaltools.com/PayAppOrbit/ (GitHub Pages, `main` branch root)
+**Live:** https://payapporbit.runlocaltools.com/ (GitHub Pages, `main` branch root)
 
 PayAppOrbit is a free, static web tool that builds US construction pay applications (G702/G703-style) with a Schedule of Values, retainage, change orders and monthly rollover — plus statutory lien waiver forms for 12 states. Everything — calculations, preview, PDF, Excel and CSV — runs in the browser. No upload, no account, no analytics, no cookies, no watermark.
 
