@@ -88,7 +88,7 @@ def long_date(iso):
     return f"{MONTHS[m - 1]} {d}, {y}"
 
 
-CANONICAL = "https://2chil.github.io/PayAppOrbit/"
+CANONICAL = "https://runlocaltools.com/PayAppOrbit/"
 results = []
 BUCKET = {"requests": [], "page_errors": [], "console_errors": [], "failed": []}
 

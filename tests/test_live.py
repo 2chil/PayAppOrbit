@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Live E2E test for PayAppOrbit on GitHub Pages (https://2chil.github.io/PayAppOrbit/).
+"""Live E2E test for PayAppOrbit on GitHub Pages (https://runlocaltools.com/PayAppOrbit/).
 
 Runs the real UI against the deployed site in headless Chromium:
   * HTTP 200 for pages, sitemap, robots, og-image, assets
@@ -10,7 +10,7 @@ Runs the real UI against the deployed site in headless Chromium:
   * Excel workbook formulas (openpyxl) and CSV
   * lien waiver mode: CA statutory preview + PDF, TX, MS notarized, NY consensus, 51 states
   * mobile 390×844: no horizontal overflow, tabs
-  * network audit: all requests GET to 2chil.github.io only (no upload, no external script)
+  * network audit: all requests GET to runlocaltools.com only (no upload, no external script)
   * zero page / console errors
 
 Run:
@@ -31,7 +31,7 @@ import fitz
 import openpyxl
 from playwright.async_api import async_playwright
 
-BASE = "https://2chil.github.io/PayAppOrbit/"
+BASE = "https://runlocaltools.com/PayAppOrbit/"
 SITE = pathlib.Path(__file__).resolve().parent.parent
 SHOTS = SITE.parent / "screenshots"
 OUT = SITE.parent / "test-output"
@@ -226,11 +226,11 @@ async def main():
         u = urlparse(url)
         if u.scheme in ("data", "blob", "about"):
             continue
-        if u.hostname != "2chil.github.io":
+        if u.hostname != "runlocaltools.com":
             bad.append(url)
         elif method != "GET":
             bad.append(method + " " + url)
-    check("live network: only GET to 2chil.github.io", not bad, str(bad[:5]))
+    check("live network: only GET to runlocaltools.com", not bad, str(bad[:5]))
     check("live zero page errors", not BUCKET["page_errors"], str(BUCKET["page_errors"][:3]))
     check("live zero console errors", not BUCKET["console_errors"], str(BUCKET["console_errors"][:3]))
     check("live zero failed requests", not BUCKET["failed"], str(BUCKET["failed"][:3]))
