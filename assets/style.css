@@ -528,3 +528,31 @@ body.modal-open { overflow: hidden; }
 @media (max-width: 700px) {
   .doc table, .page-body table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }
+
+/* ---------- Hero CTA, answer, Free vs Pro comparison (2026-12-24) ---------- */
+section[id] { scroll-margin-top: 80px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.hero-cta .btn-primary, .hero-cta .btn-secondary { text-decoration: none; }
+.hero-answer { margin: 0 0 16px; color: var(--text-2); font-size: 0.94rem; line-height: 1.55; max-width: 900px; }
+.hero-answer strong { color: var(--text); }
+.hero-answer a { color: var(--accent-2); font-weight: 700; white-space: nowrap; }
+.cmp-title { margin: 22px 0 0; font-size: 1.05rem; letter-spacing: -0.01em; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); }
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.cmp-table th, .cmp-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; color: var(--text-2); }
+.cmp-table th { background: var(--panel-2); color: var(--text); font-size: 0.8rem; font-weight: 800; }
+.cmp-table tr:last-child td { border-bottom: 0; }
+.cmp-table td:first-child { color: var(--text); }
+.cmp-table .col-ours { background: rgba(245, 158, 11, 0.08); color: var(--text); font-weight: 600; }
+@media (max-width: 720px) {
+  .hero { padding: 20px 0 12px; }
+  .hero h1 { font-size: 1.72rem; margin: 12px 0 8px; }
+  .lead { font-size: 0.95rem; margin-bottom: 12px; }
+  .hero-answer { font-size: 0.85rem; margin-bottom: 12px; }
+  .hero-cta { gap: 8px; }
+  .hero-cta .btn-primary, .hero-cta .btn-secondary { padding: 9px 12px; font-size: 0.85rem; }
+  .trust-row { gap: 6px; }
+  .chip { font-size: 0.76rem; padding: 4px 9px; }
+  .cmp-table { font-size: 0.82rem; min-width: 520px; }
+  .cmp-table th, .cmp-table td { padding: 8px 10px; }
+}
