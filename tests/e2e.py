@@ -124,6 +124,7 @@ def start_server():
 def static_checks():
     files = ["index.html", "about.html", "faq.html", "privacy.html", "404.html",
              "pay-application-template.html", "schedule-of-values-template.html", "lien-waiver-form.html",
+             "knowify-alternative.html",
              "sitemap.xml", "robots.txt", ".nojekyll", "THIRD_PARTY_LICENSES.md",
              "assets/app.js", "assets/pro.js", "assets/lienwaivers.js", "assets/style.css", "assets/favicon.svg",
              "assets/og-image.png", "assets/vendor/pdf-lib.min.js", "assets/vendor/fontkit.umd.min.js",
@@ -148,8 +149,9 @@ def static_checks():
                                     "saveimageas.runlocaltools.com", "gridtosheet.runlocaltools.com", "waveorbit.runlocaltools.com",
                                     "upscalenest.runlocaltools.com", "invoorbit.runlocaltools.com"]))
         check(f"{p.name}: AIA non-affiliation notice", "not affiliated with or endorsed by The American Institute of Architects" in t.replace("&amp;", "&"))
-        check(f"{p.name}: no external script/link",
-              not re.search(r'<script[^>]+src="https?://', t)
+        ext_scripts = [u for u in re.findall(r'<script[^>]+src="(https?://[^"]+)"', t) if u != "https://www.googletagmanager.com/gtag/js?id=G-5GGPF86VB9"]
+        check(f"{p.name}: no external script/link (GA4 tag excepted)",
+              not ext_scripts
               and not re.search(r'<link[^>]+rel="(?:stylesheet|preload|icon)"[^>]+href="https?://', t)
               and not re.search(r'<link[^>]+href="https?://[^>]+rel="(?:stylesheet|preload|icon)"', t))
         check(f"{p.name}: GA4 + Consent Mode v2 denied + consent.js", "G-5GGPF86VB9" in t and "gtag('consent', 'default'" in t and "analytics_storage: 'denied'" in t and 'src="assets/consent.js"' in t)
@@ -167,12 +169,12 @@ def static_checks():
     check("index: FAQPage JSON-LD", '"@type": "FAQPage"' in idx)
     check("index: G702/G703 non-affiliation text", "not affiliated with or endorsed by The American Institute of Architects" in idx)
     check("index: Pro section live (Gumroad $19 + license modal)", "https://2chil.gumroad.com/l/payapporbit-pro" in idx and "$19" in idx and 'id="proModal"' in idx and 'id="proActivateBtn"' in idx and "Already bought? Activate license" in idx)
-    check("index: 3 guide cards", all(s in idx for s in ["pay-application-template.html", "schedule-of-values-template.html", "lien-waiver-form.html"]))
+    check("index: 6 guide cards", all(s in idx for s in ["pay-application-template.html", "schedule-of-values-template.html", "lien-waiver-form.html", "retainage-calculator.html", "california-lien-waiver-form.html", "knowify-alternative.html"]))
     check("index: terms not AIA brand", "AIA-style" in idx or "G702 / G703-STYLE" in idx or "G702/G703-style" in idx)
 
     faq = (ROOT / "faq.html").read_text(encoding="utf-8")
     check("faq: FAQPage JSON-LD", '"@type": "FAQPage"' in faq)
-    for guide in ["pay-application-template.html", "schedule-of-values-template.html", "lien-waiver-form.html"]:
+    for guide in ["pay-application-template.html", "schedule-of-values-template.html", "lien-waiver-form.html", "retainage-calculator.html", "california-lien-waiver-form.html", "knowify-alternative.html"]:
         g = (ROOT / guide).read_text(encoding="utf-8")
         check(f"{guide}: FAQPage", '"@type": "FAQPage"' in g)
         check(f"{guide}: BreadcrumbList", '"@type": "BreadcrumbList"' in g)
@@ -182,8 +184,9 @@ def static_checks():
     sm = ET.fromstring((ROOT / "sitemap.xml").read_text(encoding="utf-8"))
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in sm.findall("s:url/s:loc", ns)]
-    check("sitemap: 9 URLs", len(locs) == 9, str(len(locs)))
-    check("sitemap: lastmod 2026-12-23", all(e.text == "2026-12-23" for e in sm.findall("s:url/s:lastmod", ns)))
+    check("sitemap: 10 URLs", len(locs) == 10, str(len(locs)))
+    check("sitemap: lastmod 2026-12-23 / 2026-12-24", all(e.text in ("2026-12-23", "2026-12-24") for e in sm.findall("s:url/s:lastmod", ns)))
+    check("sitemap includes knowify-alternative.html", any(u.endswith("/knowify-alternative.html") for u in locs))
     for loc in locs:
         rel = loc[len(CANONICAL):] or "index.html"
         check(f"sitemap target exists: {rel}", (ROOT / rel).is_file())
@@ -664,11 +667,11 @@ async def main():
             if u.hostname not in ("127.0.0.1", "localhost") and not _ga(url):
                 bad_req.append(url)
                 continue
-            if method != "GET":
+            if method != "GET" and not (urlparse(url).hostname or "").endswith("google-analytics.com"):
                 bad_req.append(method + " " + url)
-        check("network: all requests GET to 127.0.0.1 (or GA4)", not bad_req, str(bad_req[:5]))
-        non_get_uploads = [r for r in BUCKET["requests"] if r[0] != "GET" and urlparse(r[1]).scheme not in ("data", "blob")]
-        check("network: no upload (POST/PUT)", not non_get_uploads, str(non_get_uploads[:3]))
+        check("network: all requests GET to 127.0.0.1 (GA4 beacons excepted)", not bad_req, str(bad_req[:5]))
+        non_get_uploads = [r for r in BUCKET["requests"] if r[0] != "GET" and not (urlparse(r[1]).hostname or "").endswith("google-analytics.com") and urlparse(r[1]).scheme not in ("data", "blob")]
+        check("network: no upload (POST/PUT; GA4 beacons excepted)", not non_get_uploads, str(non_get_uploads[:3]))
         font_reqs = [url for _, url in BUCKET["requests"] if "NanumGothic" in url]
         check("network: Korean PDF fetched NanumGothic from same origin", len(font_reqs) >= 1 and all("127.0.0.1" in u for u in font_reqs), str(font_reqs[:2]))
         check("desktop: zero page errors", not BUCKET["page_errors"], str(BUCKET["page_errors"][:3]))

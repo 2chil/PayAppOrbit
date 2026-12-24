@@ -16,7 +16,7 @@ PayAppOrbit is a free, static web tool that builds US construction pay applicati
 - **Statutory lien waiver generator** — conditional/unconditional × progress/final for CA (§§ 8132–8138), TX (§ 53.284), FL (§ 713.20), GA (§ 44-14-366), AZ (§ 33-1008), NV (NRS 108.2457), UT (§ 38-1a-802), MI (MCL 570.1115), MS (§ 85-7-433, notarized), WY (§ 29-10-101(b), notarized), MA (M.G.L. c. 254 § 32(4)) and MO (§ 429.016.27); standard consensus forms (clearly marked non-statutory) for the other 38 states and DC and for waiver types a state does not prescribe.
 - **Exports** — Letter-size vector PDF packet (summary + continuation sheet) and waiver PDF via pdf-lib; Excel workbook with live formulas (SheetJS); Schedule of Values CSV; JSON backup/restore. No watermark, no tool branding on documents.
 - **Local storage** — projects saved automatically in `localStorage` (`payapporbit_project_v1`).
-- **Long-tail guides** — `pay-application-template.html`, `schedule-of-values-template.html`, `lien-waiver-form.html`, `retainage-calculator.html`, `california-lien-waiver-form.html`.
+- **Long-tail guides** — `pay-application-template.html`, `schedule-of-values-template.html`, `lien-waiver-form.html`, `retainage-calculator.html`, `california-lien-waiver-form.html`, `knowify-alternative.html`.
 
 ## PayAppOrbit Pro — $19 one-time (live)
 
@@ -35,7 +35,7 @@ index.html                  Main app + landing page
 faq.html / about.html / privacy.html / 404.html
 pay-application-template.html / schedule-of-values-template.html / lien-waiver-form.html
 retainage-calculator.html / california-lien-waiver-form.html
-robots.txt / sitemap.xml (9 URLs) / .nojekyll
+robots.txt / sitemap.xml (10 URLs) / .nojekyll
 THIRD_PARTY_LICENSES.md
 assets/app.js               State, calculations, validation, preview, PDF, Excel, CSV, JSON
 assets/lienwaivers.js       Statutory lien waiver templates (12 states) + consensus forms

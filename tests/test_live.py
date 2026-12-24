@@ -91,13 +91,14 @@ def pdf_pages(path):
 async def main():
     for rel in ["", "faq.html", "about.html", "privacy.html", "pay-application-template.html",
                 "schedule-of-values-template.html", "lien-waiver-form.html", "retainage-calculator.html",
-                "california-lien-waiver-form.html", "sitemap.xml", "robots.txt", "assets/consent.js",
+                "california-lien-waiver-form.html", "knowify-alternative.html", "sitemap.xml", "robots.txt", "assets/consent.js",
                 "assets/app.js", "assets/lienwaivers.js", "assets/style.css", "assets/og-image.png",
                 "assets/vendor/pdf-lib.min.js", "assets/vendor/xlsx.full.min.js", "THIRD_PARTY_LICENSES.md"]:
         st, _ = http_status(BASE + rel)
         check(f"HTTP 200: /{rel}", st == 200, str(st))
     st, sm = http_status(BASE + "sitemap.xml")
-    check("live sitemap has 9 URLs", st == 200 and sm.count(b"<loc>") == 9, str(sm.count(b"<loc>")))
+    check("live sitemap has 10 URLs", st == 200 and sm.count(b"<loc>") == 10, str(sm.count(b"<loc>")))
+    check("live sitemap includes knowify-alternative.html", b"knowify-alternative.html" in sm)
 
     async with async_playwright() as pw:
         browser = await pw.chromium.launch()
@@ -231,9 +232,9 @@ async def main():
             continue
         if u.hostname != "payapporbit.runlocaltools.com" and not _ga(url):
             bad.append(url)
-        elif method != "GET":
+        elif method != "GET" and not (u.hostname or "").endswith("google-analytics.com"):
             bad.append(method + " " + url)
-    check("live network: only GET to payapporbit.runlocaltools.com (or GA4)", not bad, str(bad[:5]))
+    check("live network: only GET to payapporbit.runlocaltools.com (GA4 beacons excepted)", not bad, str(bad[:5]))
     check("live zero page errors", not BUCKET["page_errors"], str(BUCKET["page_errors"][:3]))
     check("live zero console errors", not BUCKET["console_errors"], str(BUCKET["console_errors"][:3]))
     check("live zero failed requests (non-GA)", not [f for f in BUCKET["failed"] if not _ga(str(f))], str(BUCKET["failed"][:3]))
