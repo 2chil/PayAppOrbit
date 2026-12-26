@@ -28,6 +28,7 @@ Run from anywhere:
 """
 import asyncio
 import functools
+import html as _html
 import http.server
 import json
 import pathlib
@@ -124,7 +125,7 @@ def start_server():
 def static_checks():
     files = ["index.html", "about.html", "faq.html", "privacy.html", "404.html",
              "pay-application-template.html", "schedule-of-values-template.html", "lien-waiver-form.html",
-             "knowify-alternative.html",
+             "knowify-alternative.html", "levelset-alternative.html",
              "sitemap.xml", "robots.txt", ".nojekyll", "THIRD_PARTY_LICENSES.md",
              "assets/app.js", "assets/pro.js", "assets/lienwaivers.js", "assets/style.css", "assets/favicon.svg",
              "assets/og-image.png", "assets/vendor/pdf-lib.min.js", "assets/vendor/fontkit.umd.min.js",
@@ -169,24 +170,46 @@ def static_checks():
     check("index: FAQPage JSON-LD", '"@type": "FAQPage"' in idx)
     check("index: G702/G703 non-affiliation text", "not affiliated with or endorsed by The American Institute of Architects" in idx)
     check("index: Pro section live (Gumroad $19 + license modal)", "https://2chil.gumroad.com/l/payapporbit-pro" in idx and "$19" in idx and 'id="proModal"' in idx and 'id="proActivateBtn"' in idx and "Already bought? Activate license" in idx)
-    check("index: 6 guide cards", all(s in idx for s in ["pay-application-template.html", "schedule-of-values-template.html", "lien-waiver-form.html", "retainage-calculator.html", "california-lien-waiver-form.html", "knowify-alternative.html"]))
+    check("index: 7 guide cards", all(s in idx for s in ["pay-application-template.html", "schedule-of-values-template.html", "lien-waiver-form.html", "retainage-calculator.html", "california-lien-waiver-form.html", "knowify-alternative.html", "levelset-alternative.html"]))
     check("index: terms not AIA brand", "AIA-style" in idx or "G702 / G703-STYLE" in idx or "G702/G703-style" in idx)
 
     faq = (ROOT / "faq.html").read_text(encoding="utf-8")
     check("faq: FAQPage JSON-LD", '"@type": "FAQPage"' in faq)
-    for guide in ["pay-application-template.html", "schedule-of-values-template.html", "lien-waiver-form.html", "retainage-calculator.html", "california-lien-waiver-form.html", "knowify-alternative.html"]:
+    for guide in ["pay-application-template.html", "schedule-of-values-template.html", "lien-waiver-form.html", "retainage-calculator.html", "california-lien-waiver-form.html", "knowify-alternative.html", "levelset-alternative.html"]:
         g = (ROOT / guide).read_text(encoding="utf-8")
         check(f"{guide}: FAQPage", '"@type": "FAQPage"' in g)
         check(f"{guide}: BreadcrumbList", '"@type": "BreadcrumbList"' in g)
+
+    lv = (ROOT / "levelset-alternative.html").read_text(encoding="utf-8")
+    lt = _html.unescape(re.search(r"<title>(.*?)</title>", lv, re.S).group(1)).strip()
+    ldesc = _html.unescape(re.search(r'<meta name="description" content="(.*?)"', lv).group(1))
+    check("levelset: title 55-62 chars", 55 <= len(lt) <= 62, f"{len(lt)} {lt}")
+    check("levelset: meta description 135-158 chars", 135 <= len(ldesc) <= 158, f"{len(ldesc)}")
+    check("levelset: OG/Twitter synced", f'<meta property="og:title" content="{_html.escape(lt, quote=False)}"' in lv and f'<meta name="twitter:title" content="{_html.escape(lt, quote=False)}"' in lv and _html.escape(ldesc, quote=False) in lv)
+    lv_ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', lv, re.S).group(1))
+    lv_types = [n.get("@type") for n in lv_ld["@graph"]]
+    check("levelset: JSON-LD WebPage+BreadcrumbList+FAQPage", lv_types == ["WebPage", "BreadcrumbList", "FAQPage"], str(lv_types))
+    lv_faq = [n for n in lv_ld["@graph"] if n.get("@type") == "FAQPage"][0]
+    check("levelset: FAQPage 6 questions", len(lv_faq["mainEntity"]) == 6, str(len(lv_faq["mainEntity"])))
+    check("levelset: visible FAQ 6 details", len(re.findall(r"<details", lv)) == 6)
+    check("levelset: 2 pro-cta + $19 once, no subscription", lv.count('class="pro-cta"') == 2 and lv.count("$19 once, no subscription") >= 1)
+    check("levelset: Gumroad buy links x2", lv.count("https://2chil.gumroad.com/l/payapporbit-pro") == 2)
+    lv_text = _html.unescape(lv)
+    check("levelset: Levelset non-affiliation + AIA notice", "not affiliated with or endorsed by Levelset or Procore" in lv_text and "not affiliated with or endorsed by The American Institute of Architects" in lv_text)
+    check("levelset: pricing facts with checked date", "$59 per recipient" in lv and "27 December 2026" in lv)
+    for other in ["index.html", "knowify-alternative.html", "lien-waiver-form.html", "pay-application-template.html", "schedule-of-values-template.html", "retainage-calculator.html", "california-lien-waiver-form.html"]:
+        check(f"levelset: linked from {other}", 'href="levelset-alternative.html"' in (ROOT / other).read_text(encoding="utf-8"))
+    check("levelset: own related links", all(s in lv for s in ["lien-waiver-form.html", "pay-application-template.html", "schedule-of-values-template.html", "knowify-alternative.html"]))
 
     rob = (ROOT / "robots.txt").read_text(encoding="utf-8")
     check("robots: sitemap url", f"Sitemap: {CANONICAL}sitemap.xml" in rob)
     sm = ET.fromstring((ROOT / "sitemap.xml").read_text(encoding="utf-8"))
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in sm.findall("s:url/s:loc", ns)]
-    check("sitemap: 10 URLs", len(locs) == 10, str(len(locs)))
-    check("sitemap: lastmod 2026-12-23 / 2026-12-24", all(e.text in ("2026-12-23", "2026-12-24") for e in sm.findall("s:url/s:lastmod", ns)))
+    check("sitemap: 11 URLs", len(locs) == 11, str(len(locs)))
+    check("sitemap: lastmod 2026-12-23 / 2026-12-24 / 2026-12-27", all(e.text in ("2026-12-23", "2026-12-24", "2026-12-27") for e in sm.findall("s:url/s:lastmod", ns)))
     check("sitemap includes knowify-alternative.html", any(u.endswith("/knowify-alternative.html") for u in locs))
+    check("sitemap includes levelset-alternative.html", any(u.endswith("/levelset-alternative.html") for u in locs))
     for loc in locs:
         rel = loc[len(CANONICAL):] or "index.html"
         check(f"sitemap target exists: {rel}", (ROOT / rel).is_file())

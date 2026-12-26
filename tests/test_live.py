@@ -91,14 +91,15 @@ def pdf_pages(path):
 async def main():
     for rel in ["", "faq.html", "about.html", "privacy.html", "pay-application-template.html",
                 "schedule-of-values-template.html", "lien-waiver-form.html", "retainage-calculator.html",
-                "california-lien-waiver-form.html", "knowify-alternative.html", "sitemap.xml", "robots.txt", "assets/consent.js",
+                "california-lien-waiver-form.html", "knowify-alternative.html", "levelset-alternative.html", "sitemap.xml", "robots.txt", "assets/consent.js",
                 "assets/app.js", "assets/lienwaivers.js", "assets/style.css", "assets/og-image.png",
                 "assets/vendor/pdf-lib.min.js", "assets/vendor/xlsx.full.min.js", "THIRD_PARTY_LICENSES.md"]:
         st, _ = http_status(BASE + rel)
         check(f"HTTP 200: /{rel}", st == 200, str(st))
     st, sm = http_status(BASE + "sitemap.xml")
-    check("live sitemap has 10 URLs", st == 200 and sm.count(b"<loc>") == 10, str(sm.count(b"<loc>")))
+    check("live sitemap has 11 URLs", st == 200 and sm.count(b"<loc>") == 11, str(sm.count(b"<loc>")))
     check("live sitemap includes knowify-alternative.html", b"knowify-alternative.html" in sm)
+    check("live sitemap includes levelset-alternative.html", b"levelset-alternative.html" in sm)
 
     async with async_playwright() as pw:
         browser = await pw.chromium.launch()
@@ -221,6 +222,20 @@ async def main():
         check("live mobile preview", await m.is_visible("#previewPanel") and "CURRENT PAYMENT DUE" in compact(await m.text_content("#docPreview")))
         await m.screenshot(path=str(SHOTS / "live-mobile.png"))
         await ctx2.close()
+
+        # levelset-alternative page (mobile 390)
+        ctx3 = await browser.new_context(viewport={"width": 390, "height": 844})
+        lp = await ctx3.new_page()
+        attach(lp)
+        lp.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
+        await lp.goto(BASE + "levelset-alternative.html", wait_until="load")
+        check("live levelset title", "Levelset Alternative" in (await lp.title()), await lp.title())
+        check("live levelset 2 pro-cta", await lp.locator(".pro-cta").count() == 2)
+        check("live levelset FAQ 6", await lp.locator(".doc-faq details").count() == 6)
+        check("live levelset Gumroad links x2", await lp.locator('a[href="https://2chil.gumroad.com/l/payapporbit-pro"]').count() == 2)
+        check("live levelset mobile 390 no overflow", await lp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1)
+        await lp.screenshot(path=str(SHOTS / "live-levelset-mobile.png"))
+        await ctx3.close()
         await browser.close()
 
     def _ga(u):
